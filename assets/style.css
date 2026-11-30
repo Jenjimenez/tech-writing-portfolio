@@ -567,8 +567,8 @@ a.tag:hover .tag-where { color: var(--link); }
 
 .path { margin-top: 2.75rem; max-width: 64rem; }
 .path h3 { font-size: 1rem; font-weight: 600; margin: 0 0 1.1rem; }
-.path-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
-.path-track::before { content: ""; position: absolute; left: 0.4rem; right: calc(100% / 6 - 0.4rem); top: 0.45rem; height: 2px; background: var(--rule); }
+.path-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.path-track::before { content: ""; position: absolute; left: 0.4rem; right: calc(100% / 5 - 0.4rem); top: 0.45rem; height: 2px; background: var(--rule); }
 .path-track li { position: relative; padding: 1.4rem 0.9rem 0 0; display: grid; gap: 0.15rem; align-content: start; font-size: 0.875rem; line-height: 1.35; }
 .path-track li::before { content: ""; position: absolute; top: 0.1rem; left: 0; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--muted); }
 .path-track li.is-writing::before { background: var(--insert); border-color: var(--insert); }
