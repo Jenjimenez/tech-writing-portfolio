@@ -4,6 +4,28 @@ last_updated: 2026-10-14
 ---
 # VM assertions guide
 
+<div class="intro-facts" markdown="1">
+<div class="intro-col" markdown="1">
+
+I wrote this author-facing guide for Desktop Labs at Pluralsight, turning the development team's notes into a guide authors could follow. VM assertions grade a learner's work by running a shell command inside the lab VM and reading its exit code, but authors had no single place to learn how to write, test, and troubleshoot them. I wrote the guide from the team's technical notes and tested the workflow myself in Labs Builder. The finished guide explains how assertions pass and fail, with a worked example, Bash and PowerShell commands, a testing procedure, and troubleshooting steps.
+
+</div>
+<div class="facts-col" markdown="1">
+
+<p class="facts-title">At a glance</p>
+
+<table class="facts-table">
+<tr><th scope="row">Role</th><td>Author, Technical Content Producer</td></tr>
+<tr><th scope="row">Audience</th><td>Lab authors building Desktop Labs at Pluralsight</td></tr>
+<tr><th scope="row">Scope</th><td>One guide for the lab author kit, covering Custom Shell Script Assertions</td></tr>
+<tr><th scope="row">Used for</th><td>Writing, testing, and troubleshooting VM assertions in Desktop Labs</td></tr>
+</table>
+
+</div>
+</div>
+
+<p class="full-playbook-cta"><a href="#full-vm-assertions-guide"><strong>Read the full VM assertions guide&nbsp;&rarr;</strong></a><span class="full-doc-sub">The complete guide, on this page. Selecting a section below opens it and jumps to that section.</span></p>
+
 <div class="case-summary">
   <dl>
     <div><dt>The challenge</dt><dd>Desktop Labs can grade a learner’s work by running shell commands inside the lab’s virtual machine. Authors needed to know how to write, test, and troubleshoot these checks, but the details existed only as notes from the development team.</dd></div>
@@ -15,6 +37,155 @@ last_updated: 2026-10-14
   <p class="case-note">Internal links have been removed, and identifying details in screenshots have been blurred.</p>
 </div>
 
+## Goal
+
+Lab authors needed to grade learner work inside a Desktop Lab VM, but how to write, test, and troubleshoot those checks existed only as notes from the development team. Good would look like one guide that explains how assertions pass and fail, shows a worked example, and gives authors a testing procedure they can follow before publishing.
+
+## Action
+
+{:.steps}
+1. **Turned the team's notes into an author-facing guide.**
+
+   Wrote the guide from technical notes shared by the development team, in the order an author works: how assertions work, how to add one, a worked example, testing, design, and troubleshooting.
+1. **Showed one assertion from start to finish.**
+
+   Followed a single `which git` check through both outcomes, with the command, the failure feedback, and the exit code at each stage, so authors can see what a passing check and a failing check look like.
+1. **Tested the workflow myself in Labs Builder.**
+
+   Ran the add, test, and troubleshoot steps in Labs Builder so the guide describes what actually happens. The development team provided the screenshots.
+
+### Decisions worth naming
+
+What I did not do was write the guide as a list of commands. The worked example follows one assertion through both outcomes, because authors need to see what passing and failing look like, not just what to type.
+
+<div class="excerpt-box" markdown="1">
+
+<p class="evidence-label">Evidence · Excerpt 1 of 2</p>
+
+### Example: One assertion, start to finish
+
+**Why this excerpt:** this is the part of the guide where the rule becomes concrete: one command, two outcomes, and the exit code is the only thing that decides whether the learner's work passes.
+
+**What it shows:** the `which git` check, the failure feedback learners see, and the table of both outcomes, with the command to verify each outcome on the VM.
+
+**What it does not prove:** that the check works for every task. It shows one check verified both ways, not a guarantee for other commands.
+
+This example follows a single assertion through both outcomes. The learner's task is to install Git on the Ubuntu VM.
+
+**Shell Script Content:**
+
+```sh
+which git
+```
+
+**Failure Feedback:** Git isn't installed yet. Install it, and then check your work again.
+
+The `which` command prints the path to a program and returns exit code `0` if the program is installed. If the program isn't installed, it prints nothing and returns exit code `1`.
+
+| Learner's progress | Command output | Exit code | Result |
+| :-- | :-- | :-- | :-- |
+| Hasn't installed Git yet | Nothing | `1` | The assertion fails, and the learner sees the failure feedback. |
+| Has installed Git | `/usr/bin/git` | `0` | The assertion passes. |
+
+<div class="callout" markdown="1">
+
+<p class="callout-title">Verify both outcomes</p>
+
+1. Run the command on the VM before completing the task, and print the exit code:
+
+   ```sh
+   which git; echo "exit code: $?"
+   ```
+
+   The command prints nothing and returns exit code `1`.
+2. Complete the learner task: install Git.
+
+   ```sh
+   sudo apt-get install -y git
+   ```
+
+3. Run the command again and print the exit code:
+
+   ```sh
+   which git; echo "exit code: $?"
+   ```
+
+   The command prints `/usr/bin/git` and returns exit code `0`.
+
+</div>
+
+If the command returns `0` before the task is complete, the assertion would pass for a learner who hasn't done the work. Choose a more specific check.
+
+[See the full example in the guide&nbsp;&rarr;](#example-one-assertion-start-to-finish)
+
+</div>
+
+<div class="excerpt-box" markdown="1">
+
+<p class="evidence-label">Evidence · Excerpt 2 of 2</p>
+
+### Test VM assertions
+
+**Why this excerpt:** testing is where an assertion earns its keep. An author has to see it fail before the task is done and pass after, or the check proves nothing.
+
+**What it shows:** the 11-step procedure in Labs Builder: fail first, complete the task, check again, and repeat for each assertion.
+
+**What it does not prove:** that every assertion in a lab was tested this way. It shows the procedure, not a test log.
+
+Before you publish the lab, test each assertion to confirm that it fails and passes under the expected conditions.
+
+To test your assertions:
+
+1. In the **Environment** tab, click **Start Instance**, and wait for setup to finish.
+2. Open the **Assertions** tab.
+3. Confirm that the lab has at least one **Custom Shell Script Assertion**.
+4. Select **Enable Lab Grading for Testing**.
+5. Click **Save Changes**.
+6. Click **Check assertions**.
+7. Verify that the assertions for tasks you haven't completed fail.
+8. Complete the learner task that should satisfy the first assertion.
+9. Click **Check assertions** again.
+10. Verify that the completed assertion passes and that the assertions for incomplete tasks still fail.
+11. Repeat steps 8 through 10 for each assertion.
+
+When possible, also complete the lab as a learner would. This helps confirm that each assertion passes because the intended task was completed, not because of an unintended condition in the environment.
+
+[See the full testing procedure in the guide&nbsp;&rarr;](#test-vm-assertions)
+
+</div>
+
+## Result
+
+The guide is part of the lab author kit. It explains how assertions pass and fail, with a worked example, Bash and PowerShell commands, a testing procedure, and troubleshooting steps, so authors can write checks they have verified both ways before they publish.
+
+## What I learned
+
+An assertion is only as good as its exit code. If a check returns `0` before the learner has done the work, it passes everyone, so the guide has to show authors how to test both outcomes before they publish.
+
+## What's in the VM assertions guide
+
+Selecting a section opens the full VM assertions guide below and jumps to that section.
+
+<table class="contents-table">
+<tr><th scope="row"><a href="#how-vm-assertions-work">How VM assertions work</a></th><td>Connecting by SSH, running a command, and reading the exit code.</td></tr>
+<tr><th scope="row"><a href="#desktop-lab-compatibility">Desktop Lab compatibility</a></th><td>Which labs support VM assertions today.</td></tr>
+<tr><th scope="row"><a href="#add-a-vm-assertion-to-your-lab">Add a VM assertion to your lab</a></th><td>Adding a Custom Shell Script Assertion in Labs Builder.</td></tr>
+<tr><th scope="row"><a href="#custom-shell-script-assertion-parameters">Custom Shell Script Assertion parameters</a></th><td>The three parameters and what each one does.</td></tr>
+<tr><th scope="row"><a href="#write-the-shell-script-content">Write the shell script content</a></th><td>One command, Bash or PowerShell, with the right exit code.</td></tr>
+<tr><th scope="row"><a href="#specify-the-vm-name">Specify the VM name</a></th><td>Matching the VM name in the Terraform configuration.</td></tr>
+<tr><th scope="row"><a href="#example-one-assertion-start-to-finish">Example: One assertion, start to finish</a></th><td>One `which git` check, through both outcomes.</td></tr>
+<tr><th scope="row"><a href="#test-vm-assertions">Test VM assertions</a></th><td>Confirming each assertion fails, then passes, before publishing.</td></tr>
+<tr><th scope="row"><a href="#design-effective-vm-assertions">Design effective VM assertions</a></th><td>Checking outcomes, not answers.</td></tr>
+<tr><th scope="row"><a href="#troubleshoot-vm-assertions">Troubleshoot VM assertions</a></th><td>What to check when a result is unexpected.</td></tr>
+</table>
+
+## Full VM assertions guide
+
+<details class="full-doc" markdown="1">
+<summary><strong>Open the full VM assertions guide</strong><span class="full-doc-sub">The complete full vm assertions guide, expand to read it on this page.</span></summary>
+
+<div class="full-doc-body" markdown="1">
+
 VM assertions let you validate a learner's progress from within a Desktop Lab virtual machine (VM). You can use VM assertions to check conditions such as whether:
 
 - A file exists.
@@ -22,7 +193,7 @@ VM assertions let you validate a learner's progress from within a Desktop Lab vi
 - A required firewall port is open.
 - A file contains a specific string.
 
-## How VM assertions work
+### How VM assertions work
 
 The VM assertion system connects to a VM by using SSH, runs a command that you specify, and collects the exit code, standard output (stdout), and standard error (stderr). The assertion uses the command's exit code to determine whether the check passes or fails:
 
@@ -36,13 +207,13 @@ Learners don't see stdout or stderr. You can see both, which helps you debug you
 <p>Make sure the VM supports SSH authentication and that the SSH user has permission to run the commands your assertion requires.</p>
 </div>
 
-## Desktop Lab compatibility
+### Desktop Lab compatibility
 
 Currently, only Desktop Labs support VM assertions. Support for other lab types that use VMs is planned.
 
 Desktop Labs provisioned with the latest compatible version of the lab Terraform template include the VM configuration that VM assertions require.
 
-## Add a VM assertion to your lab
+### Add a VM assertion to your lab
 
 Use a **Custom Shell Script Assertion** to run a shell command against a VM in your Desktop Lab.
 
@@ -61,7 +232,7 @@ To add a VM assertion:
 <figcaption>Custom Shell Script Assertion fields in the Assertions tab.</figcaption>
 </figure>
 
-### Custom Shell Script Assertion parameters
+#### Custom Shell Script Assertion parameters
 
 | Parameter | Required | Description |
 | :-- | :-- | :-- |
@@ -69,7 +240,7 @@ To add a VM assertion:
 | VM Name | Yes | The name of the VM that the command runs on. |
 | Failure Feedback | No | A message shown to the learner when the assertion fails. |
 
-### Write the shell script content
+#### Write the shell script content
 
 Enter a single, valid shell command in **Shell Script Content**. The command must return an appropriate exit code:
 
@@ -112,7 +283,7 @@ Use commands that are compatible with the VM's operating system and environment.
 </div>
 </div>
 
-### Specify the VM name
+#### Specify the VM name
 
 The **VM Name** value must exactly match the name of a VM defined in the lab's Terraform configuration.
 
@@ -121,7 +292,7 @@ The **VM Name** value must exactly match the name of a VM defined in the lab's T
 <p>If you rename a VM after you create assertions for it, update the <strong>VM Name</strong> value in every assertion that references that VM. Otherwise, those assertions stop working.</p>
 </div>
 
-## Example: One assertion, start to finish
+### Example: One assertion, start to finish
 
 This example follows a single assertion through both outcomes. The learner’s task is to install Git on the Ubuntu VM.
 
@@ -156,7 +327,7 @@ which git; echo "exit code: $?"
 
 If the command returns `0` before the task is complete, the assertion would pass for a learner who hasn’t done the work. Choose a more specific check.
 
-## Test VM assertions
+### Test VM assertions
 
 Before you publish the lab, test each assertion to confirm that it fails and passes under the expected conditions.
 
@@ -189,7 +360,7 @@ To test your assertions:
 
 When possible, also complete the lab as a learner would. This helps confirm that each assertion passes because the intended task was completed, not because of an unintended condition in the environment.
 
-## Design effective VM assertions
+### Design effective VM assertions
 
 Learners have administrator or root access to Desktop Lab VMs, so don't rely on VM assertions to protect answers or other sensitive information.
 
@@ -198,7 +369,7 @@ Learners have administrator or root access to Desktop Lab VMs, so don't rely on 
 - **Validate meaningful state:** When appropriate, validate a system state or computed result instead of a plaintext answer stored in a file.
 - **Provide actionable feedback:** Keep **Failure Feedback** short and specific so learners know what to fix.
 
-## Troubleshoot VM assertions
+### Troubleshoot VM assertions
 
 If an assertion passes or fails unexpectedly:
 
@@ -212,3 +383,7 @@ If an assertion passes or fails unexpectedly:
 7. Click **Check assertions** again.
 
 If the problem continues, or you see an error you don't understand, contact your assigned TCP or program manager.
+
+</div>
+
+</details>
