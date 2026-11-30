@@ -1,17 +1,27 @@
 ---
-last_updated: 2026-11-03
-description: "REST API reference for managing custom user fields, with authentication, data types, errors, and example requests and responses."
+last_updated: 2026-10-14
 ---
-# API reference: End User Schema API
 
 <div class="case-summary">
   <dl>
-    <div><dt>The sample</dt><dd>A REST API reference for managing the custom fields that describe end users.</dd></div>
-    <div><dt>Audience</dt><dd>Developers integrating their user data with GuideFlow.</dd></div>
-    <div><dt>My role</dt><dd>Documented the API while building and testing customer integrations with Postman.</dd></div>
+    <div><dt>Product and role</dt><dd>End User Schema API, a fictionalized GuideFlow sample based on real work. I wrote the reference.</dd></div>
+    <div><dt>Challenge</dt><dd>Developers needed to manage custom user fields without guessing at auth, data types, or error handling.</dd></div>
+    <div><dt>Approach</dt><dd>Documented authentication, data types, and errors first, then gave an example request and response for each endpoint, tested with curl and Postman.</dd></div>
+    <div><dt>What I did</dt><dd>Wrote the full reference, including error tables and examples.</dd></div>
+    <div><dt>Result</dt><dd>No usage outcome to claim for this sample. It shows API reference structure and accuracy, not a measured result.</dd></div>
+    <div><dt>Tools</dt><dd>REST, JSON, curl, Postman</dd></div>
   </dl>
-  <p class="case-note">Based on documentation I wrote for a digital adoption platform. Product names, URLs, identifiers, and example data are replaced with a fictional product, GuideFlow, to protect client confidentiality. Example requests and responses are illustrative.</p>
 </div>
+
+# API Reference: End User Schema API
+
+> **About this sample**
+>
+> - **Type:** REST API reference
+> - **Audience:** Developers integrating their user data with GuideFlow
+> - **My role:** Documented the API while building and testing customer integrations with Postman
+>
+> This sample is based on documentation I wrote for a digital adoption platform. Product names, URLs, identifiers, and example data have been replaced with a fictional product, *GuideFlow*, to protect client and employer confidentiality. Example requests and responses are illustrative.
 
 Use the End User Schema API to manage the custom fields that describe your users, such as their role, department, or start date. GuideFlow uses these fields to decide which users see which content.
 

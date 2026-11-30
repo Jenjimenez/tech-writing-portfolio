@@ -1,16 +1,27 @@
 ---
-last_updated: 2026-11-03
-description: "A standard operating procedure that takes real estate sales staff from sending a batch of texts in Launch Control to qualifying leads and handing the best ones off to the CRM."
+last_updated: 2026-10-14
 ---
-# SOP: texting potential leads in Launch Control
 
 <div class="case-summary">
   <dl>
-    <div><dt>The sample</dt><dd>A standard operating procedure for texting and qualifying sales leads.</dd></div>
-    <div><dt>Audience</dt><dd>Sales representatives and acquisitions managers at a real estate company.</dd></div>
-    <div><dt>My role</dt><dd>Wrote this procedure as a freelance technical writer, in January 2025.</dd></div>
+    <div><dt>Product and role</dt><dd>Launch Control texting workflow for a real estate acquisitions team. I wrote the SOP.</dd></div>
+    <div><dt>Challenge</dt><dd>Sales staff needed one clear path from sending a batch of texts to qualifying leads and handing the best ones to the CRM.</dd></div>
+    <div><dt>Approach</dt><dd>Wrote the steps in order, added priority levels for replies, and named the CRM handoff at each step.</dd></div>
+    <div><dt>What I did</dt><dd>Wrote the SOP, including the priority table and the Follow Up Boss handoff.</dd></div>
+    <div><dt>Result</dt><dd>No outcome to claim for this sample. It shows procedure writing for a non-technical audience, not a measured result.</dd></div>
+    <div><dt>Tools</dt><dd>Launch Control, Follow Up Boss, Discord</dd></div>
   </dl>
 </div>
+
+# SOP: Texting Potential Leads in Launch Control
+
+> **About this sample**
+>
+> - **Type:** Standard operating procedure
+> - **Audience:** Sales representatives and acquisitions managers at a real estate company
+> - **My role:** Wrote this procedure as a freelance technical writer
+
+_Last updated: January 19, 2025_
 
 ## Table of contents
 

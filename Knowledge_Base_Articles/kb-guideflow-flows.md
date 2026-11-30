@@ -1,17 +1,27 @@
 ---
-last_updated: 2026-11-03
-description: "A task-based help article on building an onboarding walkthrough, with best practices and troubleshooting."
+last_updated: 2026-10-14
 ---
-# Knowledge base: creating onboarding flows
 
 <div class="case-summary">
   <dl>
-    <div><dt>The sample</dt><dd>A task-based knowledge base article.</dd></div>
-    <div><dt>Audience</dt><dd>Content creators building their first onboarding flow.</dd></div>
-    <div><dt>My role</dt><dd>Wrote the article to support customers during platform rollout.</dd></div>
+    <div><dt>Product and role</dt><dd>GuideFlow onboarding flows, a fictionalized sample based on real work. I wrote the task-based help article.</dd></div>
+    <div><dt>Challenge</dt><dd>Content creators needed to build a short onboarding walkthrough without overloading new users.</dd></div>
+    <div><dt>Approach</dt><dd>Kept the steps task based, added best practices for keeping flows short, and added troubleshooting for common failures.</dd></div>
+    <div><dt>What I did</dt><dd>Wrote the article and the troubleshooting section.</dd></div>
+    <div><dt>Result</dt><dd>No usage outcome to claim for this sample. It shows task-based help writing, not a measured result.</dd></div>
+    <div><dt>Tools</dt><dd>GuideFlow, knowledge base writing</dd></div>
   </dl>
-  <p class="case-note">Based on documentation I wrote for a digital adoption platform. Product names, URLs, and identifiers are replaced with a fictional product, GuideFlow, to protect client confidentiality.</p>
 </div>
+
+# Knowledge Base: Creating Onboarding Flows
+
+> **About this sample**
+>
+> - **Type:** Task-based knowledge base article
+> - **Audience:** Content creators building their first onboarding flow
+> - **My role:** Wrote the article to support customers during platform rollout
+>
+> This sample is based on documentation I wrote for a digital adoption platform. Product names, URLs, and identifiers have been replaced with a fictional product, *GuideFlow*, to protect client and employer confidentiality.
 
 An onboarding flow is a short, interactive walkthrough that shows new users how to complete key tasks in your application. This article explains how to build one in GuideFlow, how to keep it effective, and what to check if it doesn't work as expected.
 
@@ -31,6 +41,7 @@ Each step uses one of these elements:
 
 - **Tooltip:** A small message that points to a specific button, field, or link.
 - **Spotlight:** A highlight that dims the rest of the page to draw attention to one area.
+- **Checklist:** A list of tasks that users can complete in any order.
 
 ## Create an onboarding flow
 
