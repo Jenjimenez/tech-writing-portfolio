@@ -21,25 +21,36 @@ I led a project to standardize how my team onboards authors across four lab type
   <p class="case-note">Internal links and identifiers have been removed.</p>
 </div>
 
-## What I did and why
+## The case study
 
-The team had no single way to onboard authors. Messaging varied from producer to producer, the author experience was inconsistent, and it was easy to miss critical setup steps.
+<div class="study-grid">
+<div class="study-tile study-goal">
+<h3>Goal: why I did it</h3>
+<p>The team had no single way to onboard authors. Messaging varied from producer to producer, the author experience was inconsistent, and it was easy to miss critical setup steps.</p>
+</div>
+<div class="study-tile study-action">
+<h3>Action: what I did</h3>
+<ul>
+<li>Gathered the existing templates and lab-specific requirements from the team.</li>
+<li>Wrote reusable message templates for each stage, from first contact to publication, with variants for each lab type.</li>
+<li>Wrote a review checklist for each lab type, so every producer checks the same requirements.</li>
+<li>Wrote a publication workflow, including how to share a lab's public link on publication day.</li>
+<li>Maintain the playbook as tooling and standards change, and onboard authors through scheduled meetings and recorded walkthroughs.</li>
+</ul>
+</div>
+<div class="study-tile study-result">
+<h3>Result</h3>
+<p>Used to onboard <strong>700+ authors</strong>, and built into every Technical Content Producer's workflow. Producers are prompted to follow it when they are assigned a lab, and again when they publish it.</p>
+</div>
+<div class="study-tile study-learned">
+<h3>What I learned</h3>
+<p>Standards only stick if they are where the work happens. A playbook that sits apart gets ignored. One that is prompted at assignment and at publication gets used.</p>
+</div>
+</div>
 
-**What I did:**
-
-- Gathered the existing templates and lab-specific requirements from the team.
-- Wrote this playbook: reusable message templates for each stage, from first contact to publication, with variants for each lab type.
-- Wrote a review checklist for each lab type, so every producer checks the same requirements.
-- Wrote a publication workflow, including how to share a lab's public link on publication day.
-- I maintain the playbook as tooling and standards change, and use it to onboard authors through scheduled meetings and recorded walkthroughs.
-
-**Why it worked:** the playbook lives in the workflow, not in a separate document. Producers are prompted to follow it when they are assigned a lab, and again when they publish it.
-
-**Outcome:** used to onboard 700+ authors, and built into every Technical Content Producer's workflow.
-
-## What I learned
-
-Standards only stick if they are where the work happens. A playbook that sits apart gets ignored. One that is prompted at assignment and at publication gets used.
+<div class="key-tile">
+<p><strong>Why it worked:</strong> the playbook lives in the workflow, not in a separate document.</p>
+</div>
 
 <details class="full-doc" markdown="1">
 <summary>Read the full playbook</summary>
@@ -195,13 +206,13 @@ I wanted to check in on your lab progress. If you need help, please let me know!
 
 ## Desktop labs
 
-### Important information to share with authors
+### Important information to share with authors {:.important-head}
 
 - Restrict authors from accessing the lab when it is under review to prevent saving issues.
 - Bring attention to banners authors might see when a lab is not published. Let them know they can still work on the lab.
 - Remind authors that we have a single slide deck to be used for all content.
 
-### TCP checklist
+### TCP checklist {:.checklist-head}
 
 - **Outline/instruction alignment**
   - Ensure the lab instructions cover all key objectives from the Outline.
@@ -267,13 +278,13 @@ Resources:
 
 ## Code labs
 
-### Important information to share with authors
+### Important information to share with authors {:.important-head}
 
 - The learner environment does **not** have internet access. Ensure that all required dependencies are included in the lab environment.
 - Before requesting a review, exit the lab, as it will default to read-only mode for other users.
 - Before TCP review, test the lab using Preview mode to help avoid delays in the review process.
 
-### TCP checklist
+### TCP checklist {:.checklist-head}
 
 - **Outline/instruction alignment**
   - Ensure the lab instructions cover all key objectives from the Outline.
@@ -352,7 +363,7 @@ I look forward to working with you!
 
 ## Hands-on cloud labs
 
-### Important information to share with authors
+### Important information to share with authors {:.important-head}
 
 - Do **not** access the lab while it is under review, as this can cause saving issues.
 - When previewing your lab, you may see warning banners if the lab is not yet published. You can ignore these messages, as the lab will still function correctly. For example:
@@ -360,7 +371,7 @@ I look forward to working with you!
   - “This lab has been retired.”
 - Please use the most up-to-date slide deck.
 
-### TCP checklist
+### TCP checklist {:.checklist-head}
 
 - **Outline/instruction alignment**
   - Ensure the lab instructions cover all key objectives from the Outline.
@@ -630,13 +641,13 @@ Example lab for your reference:
 
 ## AI-generated labs
 
-### Important points
+### Important points {:.important-head}
 
 - Check that solution code includes only code requested by the task.
 - Check for second person and active voice.
 - Add approved AI disclosure language in Forge-generated labs.
 
-### TCP checklist
+### TCP checklist {:.checklist-head}
 
 - **Outline/instruction alignment**
   - Ensure the lab instructions cover all key objectives from the Outline.
