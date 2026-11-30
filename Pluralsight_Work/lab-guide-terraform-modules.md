@@ -66,13 +66,22 @@ The lab builds in stages, from a public module to event notifications to a custo
 
 **What it does not prove:** that every learner's notification fires on the first try. It shows the check a learner runs, not the result.
 
-Run the following AWS CLI command to copy a file to S3 and trigger the Lambda:
+<div class="callout" markdown="1">
 
-```bash
-aws s3 cp ../lambda/handler.py s3://$BUCKET_NAME
-```
+<p class="callout-title">Verify the notification end to end</p>
 
-Select the **Monitor** tab and verify that the **Invocations** graph shows an invocation. Click **View CloudWatch logs**. The function's logs open in a new browser tab. Click the most recent **Log stream** with the following format: `YYYY/MM/DD/[$LATEST]<random-id>`. Verify that the log contains `Received S3 Bucket Notification` and the S3 notification event.
+1. Run the following AWS CLI command to copy a file to S3 and trigger the Lambda:
+
+   ```bash
+   aws s3 cp ../lambda/handler.py s3://$BUCKET_NAME
+   ```
+
+2. Select the **Monitor** tab and verify that the **Invocations** graph shows an invocation.
+3. Click **View CloudWatch logs**. The function's logs open in a new browser tab.
+4. Click the most recent **Log stream** with the following format: `YYYY/MM/DD/[$LATEST]<random-id>`.
+5. Verify that the log contains `Received S3 Bucket Notification` and the S3 notification event.
+
+</div>
 
 [See the full S3 notification section in the lab guide&nbsp;&rarr;](#provision-an-s3-notification)
 
