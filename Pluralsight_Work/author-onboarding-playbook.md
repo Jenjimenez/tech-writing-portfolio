@@ -5,23 +5,27 @@ last_updated: 2026-10-14
 
 # Onboarding playbook
 
-<p class="case-lede">I led a project to <strong>standardize how my team onboards authors across four lab types</strong>. Messaging varied from producer to producer, the author experience was inconsistent, and it was easy to miss critical setup steps. I wrote reusable message templates, review checklists for each lab type, and a publication workflow, so authors get the same clear guidance no matter who reviews them. The playbook is now used to onboard <strong>700+ authors</strong>, and <strong>built into every Technical Content Producer's workflow</strong>.</p>
+<div class="intro-facts" markdown="1">
+<div class="intro-col" markdown="1">
 
-<div class="case-summary">
-  <p class="case-summary-title">Case summary</p>
-  <dl>
-    <div><dt>The challenge</dt><dd>Technical Content Producers (TCPs) onboard authors across four lab types: Desktop, Code, Hands-on Cloud, and AI-generated labs. Each has its own tooling, standards, and pitfalls. Messaging varied from producer to producer, which made the author experience inconsistent and made it easy to miss critical setup steps.</dd></div>
-    <div><dt>My contribution</dt><dd>Led the project. I gathered existing templates and lab-specific requirements from the team, and wrote this playbook and its supporting documentation. I maintain it as tooling and standards change, and use it to onboard authors through scheduled meetings and recorded walkthroughs.</dd></div>
-    <div><dt>What I built</dt><dd><ul><li>Reusable message templates for each stage, from first contact to publication, with variants for each lab type.</li><li>A review checklist for each lab type, so every TCP checks the same requirements.</li><li>A publication workflow, including how to share a lab's public link on publication day.</li></ul></dd></div>
-    <div><dt>The result</dt><dd>The playbook is part of every TCP's workflow. When TCPs are assigned a lab, and again when they publish it, they're prompted to follow it.</dd></div>
-    <div><dt>Audience</dt><dd>TCPs and project managers on Pluralsight's hands-on content team. It's an internal document.</dd></div>
-  </dl>
-  <p class="case-note">Internal links and identifiers have been removed.</p>
+I led the project to **standardize how authors are onboarded** at Pluralsight, with **one playbook covering all four lab types**. Messaging varied from producer to producer, the author experience was inconsistent, and it was easy to miss critical setup steps. I wrote reusable message templates, review checklists for each lab type, and a publication workflow, so authors get the same clear guidance no matter who reviews them. I maintain the playbook as tooling and standards change, and use it to onboard authors through scheduled meetings and recorded walkthroughs. The playbook is now **used to onboard 700+ authors** and **built into every Technical Content Producer workflow**.
+
+</div>
+<div class="facts-col" markdown="1">
+
+<p class="facts-title">At a glance</p>
+
+- **Role:** Project lead and author, Technical Content Producer
+- **Audience:** New lab authors, and the Technical Content Producers who onboard them
+- **Scope:** One playbook across four lab types: Desktop, Code, Hands-on Cloud, AI-generated
+- **Used for:** Onboarding 700+ authors; built into every Technical Content Producer workflow
+
+</div>
 </div>
 
-<nav class="page-links" markdown="1">
-**On this page:** [Goal](#goal) · [Action](#action) · [Result](#result) · [What I learned](#what-i-learned) · [What's in the playbook](#whats-in-the-playbook)
-</nav>
+<p class="full-playbook-cta"><a href="#full-playbook"><strong>Read the full playbook &rarr;</strong></a><span class="full-doc-sub">The complete document, on this page. Selecting a section below opens it and jumps to that section.</span></p>
+
+<p class="case-note">Internal links and identifiers have been removed.</p>
 
 ## Goal
 
@@ -39,13 +43,19 @@ Third, a publication workflow, including how to share a lab's public link on pub
 
 I maintain the playbook as tooling and standards change, and use it to onboard authors through scheduled meetings and recorded walkthroughs.
 
+### Decisions worth naming
+
 What I did not do was write five separate documents, one per lab type, or describe the templates in prose instead of giving producers the text to use. One playbook, with the templates ready to copy, was the structure that stuck.
 
-<div class="excerpt" markdown="1">
+<p class="evidence-label">Evidence · Excerpt 1 of 2</p>
 
-### Excerpt: publication message template
+### Message template: publication
 
-Use this template when notifying the author that their content has published. From the full playbook.
+**Why this excerpt:** publication is the moment the work becomes visible to the author, so the message that goes out then has to carry the lab link, the feedback sheet, and what happens next, with nothing left to draft from scratch.
+
+**What it shows:** the exact wording a producer sends, with placeholders for the lab link and feedback sheet, and a short action-items note pointing the author to suggested fixes in the feedback sheet.
+
+**What it does not prove:** that the author read the message or acted on the suggestions. It shows the intended wording, not whether it was followed. The full template is in the playbook document below.
 
 ```text
 <@author>, thank you for all your hard work! The lab is now published!
@@ -59,24 +69,26 @@ Feedback Sheet: Feedback sheet URL
 CC: <@PC>
 ```
 
-</div>
+<p class="evidence-label">Evidence · Excerpt 2 of 2</p>
 
-<div class="excerpt" markdown="1">
+### Checklist: Desktop labs, before review
 
-### Excerpt: Desktop labs checklist
+**Why this excerpt:** Desktop labs show the checklist pattern the other lab types follow. One list, four checks, run before review, so a producer does not have to remember what to verify for each lab type.
 
-Before review, a producer checks the following for a Desktop lab. From the full playbook.
+**What it shows:** the four checks in order, outline and instruction alignment, environment setup, checklist compliance, and testing the lab as a learner, with the environment check calling out the two things that most often go wrong, leftover credentials and commented-out services.
 
-- Outline and instruction alignment: lab instructions cover all key objectives from the Outline.
-- Environment setup: inspect the .zip files to confirm no credentials or proxy information remain and that Springtail services are not commented out.
-- Checklist compliance: check that the author completed all items on the Desktop Labs Checklist.
-- Testing: test the lab as a learner.
+**What it does not prove:** that every lab passed, or how often a check caught an issue. It shows the checks a producer runs, not the results. The full checklists for all four lab types are in the playbook document below.
 
-</div>
+- ☐ Outline and instruction alignment: lab instructions cover all key objectives from the Outline.
+- ☐ Environment setup: inspect the .zip files to confirm no credentials or proxy information remain and that Springtail services are not commented out.
+- ☐ Checklist compliance: check that the author completed all items on the Desktop Labs Checklist.
+- ☐ Testing: test the lab as a learner.
 
 ## Result
 
-Used to onboard **700+ authors**, and built into every Technical Content Producer's workflow. When TCPs are assigned a lab, and again when they publish it, they're prompted to follow it.
+<p class="result-number">700+ authors onboarded</p>
+
+Used to onboard 700+ authors, and built into every Technical Content Producer's workflow. When TCPs are assigned a lab, and again when they publish it, they're prompted to follow it.
 
 The playbook lives in the workflow, not in a separate document, and that is why it worked.
 
@@ -86,39 +98,39 @@ Standards only stick if they are where the work happens. A playbook that sits ap
 
 ## What's in the playbook
 
-<div class="contents-list" markdown="1">
+Selecting a section opens the full playbook below and jumps to that section.
 
-- **Intro and purpose:** standardized templates and information for the TCP team.
-- **Publication message template:** what to send when a lab publishes.
-- **General templates for all lab types:** first contact, post-onboarding call, check-ins, and follow-ups.
-- **Desktop labs:** important information, checklist, and templates.
-- **Code labs:** important information, checklist, and templates.
-- **Hands-on cloud labs:** important information, checklist, and templates.
-- **AI-generated labs:** important points, checklist, and review process.
-- **Resources:** checklists and guides.
-- **Suggested tools:** text-expansion tools.
+- [Intro and purpose](#intro-and-purpose): standardized templates and information for the TCP team.
+- [Publication message template](#publication-message-template): what to send when a lab publishes.
+- [General templates for all lab types](#general-templates-for-all-lab-types): first contact, post-onboarding call, check-ins, and follow-ups.
+- [Desktop labs](#desktop-labs): important information, checklist, and templates.
+- [Code labs](#code-labs): important information, checklist, and templates.
+- [Hands-on cloud labs](#hands-on-cloud-labs): important information, checklist, and templates.
+- [AI-generated labs](#ai-generated-labs): important points, checklist, and review process.
+- [Resources](#resources): checklists and guides.
+- [Suggested tools](#suggested-tools): text-expansion tools.
 
-</div>
+## Full playbook
 
 <details class="full-doc" markdown="1">
-<summary>Read the full playbook</summary>
+<summary><strong>Open the full playbook</strong><span class="full-doc-sub">The complete document, expand to read it on this page.</span></summary>
 
 <div class="full-doc-body" markdown="1">
 
-## Intro and purpose
+### Intro and purpose
 
 This page provides standardized onboarding message templates and information for the Hands-on Technical Content Production (TCP) team. The goal is to create a consistent, professional, and supportive author experience across all lab types.
 
 These templates are designed to be high-level and flexible.
 
-### Template best practices
+#### Template best practices
 
 - **Personalize content:** Add the author’s name, lab details, and relevant links.
 - **Use a friendly tone:** Keep communication supportive and encouraging.
 - **Keep content concise:** Avoid long paragraphs. Use lists for readability.
 - **Be proactive:** Send follow-ups and check in if progress stalls.
 
-### Handy resources
+#### Handy resources
 
 These are internal Pluralsight resources, so they are listed here without links.
 
@@ -130,7 +142,7 @@ These are internal Pluralsight resources, so they are listed here without links.
 - TCP messages workflow diagram
 - TCP high-level messages and workflow for all lab types
 
-## Publication message template
+### Publication message template
 
 Use the publication template when notifying the author that their content has published. You can share the external link upon publication. See [External link structure examples](#external-link-structure-examples).
 
@@ -155,11 +167,11 @@ I’ve noted a few suggestions you can keep in mind for your next lab. You can f
 
 </details>
 
-### External link structure examples
+#### External link structure examples
 
 Upon publication, external-facing links are not immediately generated. The following patterns allow you to share links with authors upon publication. Some discrepancies are noted below.
 
-### Exceptions to note
+#### Exceptions to note
 
 When a lab title has punctuation, the punctuation is excluded from the URL. This includes:
 
@@ -170,9 +182,9 @@ When a lab title has punctuation, the punctuation is excluded from the URL. This
 - Ampersands (`&`)
 
 
-## General templates for all lab types
+### General templates for all lab types
 
-### New author
+#### New author
 
 Connect with a new author to share resources and schedule an onboarding call to walk through our tooling.
 
@@ -198,7 +210,7 @@ I look forward to working with you!
 
 </details>
 
-### New author: Post-onboarding call
+#### New author: Post-onboarding call
 
 After the initial onboarding call, share resources, expectations, and next steps.
 
@@ -218,7 +230,7 @@ I’ll check in with you next week to see how things are going. In the meantime,
 
 </details>
 
-### Returning author
+#### Returning author
 
 If the author has previously built a lab of this type, you may skip the tooling walkthrough. Focus instead on resources and project setup, if necessary.
 
@@ -236,7 +248,7 @@ If you’d like examples or additional resources, let me know and I’ll share t
 
 </details>
 
-### Check-in message
+#### Check-in message
 
 Check in with authors, especially if progress has stalled.
 
@@ -252,15 +264,15 @@ I wanted to check in on your lab progress. If you need help, please let me know!
 </details>
 
 
-## Desktop labs
+### Desktop labs
 
-### Important information to share with authors
+#### Important information to share with authors
 
 - Restrict authors from accessing the lab when it is under review to prevent saving issues.
 - Bring attention to banners authors might see when a lab is not published. Let them know they can still work on the lab.
 - Remind authors that we have a single slide deck to be used for all content.
 
-### TCP checklist
+#### TCP checklist
 
 - **Outline/instruction alignment**
   - Ensure the lab instructions cover all key objectives from the Outline.
@@ -271,9 +283,9 @@ I wanted to check in on your lab progress. If you need help, please let me know!
 - **Testing**
   - Test the lab as a learner.
 
-### Templates
+#### Templates
 
-#### New Desktop Labs author
+##### New Desktop Labs author
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -305,7 +317,7 @@ Please feel free to reach out with any questions in the meantime. My office hour
 
 </details>
 
-#### Returning Desktop Labs author
+##### Returning Desktop Labs author
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -324,15 +336,15 @@ Resources:
 </details>
 
 
-## Code labs
+### Code labs
 
-### Important information to share with authors
+#### Important information to share with authors
 
 - The learner environment does **not** have internet access. Ensure that all required dependencies are included in the lab environment.
 - Before requesting a review, exit the lab, as it will default to read-only mode for other users.
 - Before TCP review, test the lab using Preview mode to help avoid delays in the review process.
 
-### TCP checklist
+#### TCP checklist
 
 - **Outline/instruction alignment**
   - Ensure the lab instructions cover all key objectives from the Outline.
@@ -342,9 +354,9 @@ Resources:
 - **Testing**
   - Test the lab as a learner using the **Preview** button.
 
-### Templates
+#### Templates
 
-#### New Code Labs author
+##### New Code Labs author
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -365,7 +377,7 @@ I look forward to working with you!
 
 </details>
 
-#### Code Labs post-onboarding call
+##### Code Labs post-onboarding call
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -384,7 +396,7 @@ I’ll check in with you next week to see how things are going. In the meantime,
 
 </details>
 
-#### Returning Code Labs author
+##### Returning Code Labs author
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -402,16 +414,16 @@ I look forward to working with you!
 
 </details>
 
-### Resources
+#### Resources
 
 - Guided labs pattern doc
 - Semgrep documentation: a lightweight validation option
 - Code lab onboarding doc
 
 
-## Hands-on cloud labs
+### Hands-on cloud labs
 
-### Important information to share with authors
+#### Important information to share with authors
 
 - Do **not** access the lab while it is under review, as this can cause saving issues.
 - When previewing your lab, you may see warning banners if the lab is not yet published. You can ignore these messages, as the lab will still function correctly. For example:
@@ -419,7 +431,7 @@ I look forward to working with you!
   - “This lab has been retired.”
 - Please use the most up-to-date slide deck.
 
-### TCP checklist
+#### TCP checklist
 
 - **Outline/instruction alignment**
   - Ensure the lab instructions cover all key objectives from the Outline.
@@ -441,9 +453,9 @@ I look forward to working with you!
   - Test the lab as a learner using the **Preview Lab** link.
   - Follow AWS sandbox limitations.
 
-### Templates
+#### Templates
 
-#### New Hands-on Cloud Labs author
+##### New Hands-on Cloud Labs author
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -494,7 +506,7 @@ Thanks @PC!
 
 </details>
 
-#### Existing Hands-on Cloud Lab update
+##### Existing Hands-on Cloud Lab update
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -541,7 +553,7 @@ Please feel free to reach out with any questions. I’ll check in with you in a 
 
 </details>
 
-#### Starter info for selected Hands-on Cloud Labs
+##### Starter info for selected Hands-on Cloud Labs
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -590,7 +602,7 @@ Please feel free to reach out with any questions!
 
 </details>
 
-### Onboarding new authors
+#### Onboarding new authors
 
 Use **Author your hands-on cloud lab** as a reference for your tooling walkthrough.
 
@@ -631,7 +643,7 @@ Let me know what times work for you and I’ll send you an invite!
 
 </details>
 
-#### Post-onboarding call follow-up
+##### Post-onboarding call follow-up
 
 <details class="template" markdown="1">
 <summary>Message template</summary>
@@ -680,22 +692,22 @@ Example lab for your reference:
 
 </details>
 
-### Resources
+#### Resources
 
 - Slides standards and guidelines
 - Video content standards
 - Hands-on cloud lab standards
 
 
-## AI-generated labs
+### AI-generated labs
 
-### Important points
+#### Important points
 
 - Check that solution code includes only code requested by the task.
 - Check for second person and active voice.
 - Add approved AI disclosure language in Forge-generated labs.
 
-### TCP checklist
+#### TCP checklist
 
 - **Outline/instruction alignment**
   - Ensure the lab instructions cover all key objectives from the Outline.
@@ -709,7 +721,7 @@ Example lab for your reference:
   - Ensure the author is set to the Pluralsight AI Lab author profile.
   - Add AI disclosure at the end of the first step for Forge-generated labs only.
 
-### Review process
+#### Review process
 
 Follow these steps to review an AI-generated lab:
 
@@ -726,28 +738,30 @@ Follow these steps to review an AI-generated lab:
 </div>
 
 
-## Resources
+### Resources
 
-### Desktop labs
+#### Desktop labs
 
 - Desktop Labs Checklist
 
-### Code labs
+#### Code labs
 
 - Code Labs Onboarding Guide
 
-### Forge AI-generated labs
+#### Forge AI-generated labs
 
 - Lab Test tool: GitHub Guide Link
 
 
-## Suggested tools
+### Suggested tools
 
 You can use text-expansion tools to add templates more easily.
 
 - Typinator for Mac
 - AutoHotkey for Windows
 - If neither of those works for you, there are [text-expander alternatives](https://alternativeto.net/category/productivity/text-expander/) for Windows, macOS, and Linux.
+
+
 
 </div>
 

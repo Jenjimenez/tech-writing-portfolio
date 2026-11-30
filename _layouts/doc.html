@@ -7,12 +7,12 @@ layout: default
 <div class="wrap doc-wrap">
   <a class="back" href="{{ '/' | relative_url }}#work">All writing samples</a>
   <p class="print-only">From the writing portfolio of Jennifer Botia: {{ page.url | absolute_url }}</p>
+  {%- if page.last_updated %}
+  <p class="doc-updated">Last updated <time datetime="{{ page.last_updated | date: '%Y-%m-%d' }}">{{ page.last_updated | date: '%B %-d, %Y' }}</time></p>
+  {%- endif %}
   <div class="doc-grid{% if page.wide %} wide{% endif %}">
     <article class="doc">
       {{ content }}
-      {%- if page.last_updated %}
-      <p class="doc-updated doc-updated-end">Last updated <time datetime="{{ page.last_updated | date: '%Y-%m-%d' }}">{{ page.last_updated | date: '%B %-d, %Y' }}</time></p>
-      {%- endif %}
     </article>
     <nav class="toc" aria-label="On this page" hidden>
       <p class="toc-title">On this page</p>
@@ -51,18 +51,31 @@ layout: default
     var inline = Array.prototype.filter.call(document.querySelectorAll('.doc h2, .doc h3'), isToc)[0];
     var h2s = Array.prototype.filter.call(document.querySelectorAll('.doc h2[id]'), function (h) { return !isToc(h); });
     if (h2s.length < 2) return;
-    var sel = h2s.length <= 4 ? '.doc h2[id], .doc h3[id]' : '.doc h2[id]';
+    var hasFullDoc = !!document.querySelector('.doc .full-doc');
+    var sel = (h2s.length <= 4 || hasFullDoc) ? '.doc h2[id], .doc h3[id]' : '.doc h2[id]';
     var heads = Array.prototype.filter.call(document.querySelectorAll(sel), function (h) { return !isToc(h); });
     var toc = document.querySelector('.toc'), list = toc.querySelector('ul');
-    heads.forEach(function (h) {
+    function addLink(h, cls) {
       var li = document.createElement('li'), a = document.createElement('a');
-      if (h.tagName === 'H3') li.className = 'sub';
-      // Copy the heading text without badges such as "Required fix".
-      var label = h.cloneNode(true);
-      label.querySelectorAll('.flag, .new-badge').forEach(function (b) { b.remove(); });
-      a.href = '#' + h.id; a.textContent = label.textContent.trim();
+      if (cls) li.className = cls;
+      a.href = '#' + h.id; a.textContent = h.textContent;
       li.appendChild(a); list.appendChild(li);
-    });
+    }
+    function addGroup(label) {
+      var li = document.createElement('li');
+      li.className = 'toc-group-label'; li.textContent = label;
+      list.appendChild(li);
+    }
+    var splitAt = -1;
+    heads.forEach(function (h, i) { if (h.id === 'full-playbook') splitAt = i; });
+    if (splitAt >= 0) {
+      addGroup('Case study');
+      heads.slice(0, splitAt).forEach(function (h) { addLink(h, h.tagName === 'H3' ? 'sub' : ''); });
+      addGroup('Full playbook');
+      heads.slice(splitAt + 1).forEach(function (h) { addLink(h, 'sub playbook-item'); });
+    } else {
+      heads.forEach(function (h) { addLink(h, h.tagName === 'H3' ? 'sub' : ''); });
+    }
     toc.hidden = false;
 
     var wrap = document.createElement('div');
@@ -141,22 +154,7 @@ layout: default
         });
       });
       if (tabs.length) select(tabs[0], false);
-      group.selectFromHash = function () {
-        var id = decodeURIComponent(location.hash.slice(1));
-        var target = id && document.getElementById(id);
-        var panel = target && target.closest('[role="tabpanel"]');
-        if (!panel || panels.indexOf(panel) < 0) return;
-        var tab = tabs.filter(function (t) { return t.getAttribute('aria-controls') === panel.id; })[0];
-        if (tab) { select(tab, false); target.scrollIntoView(); }
-      };
     });
-
-    // Open the right tab when a link points into a hidden tab panel, such as #powershell-examples.
-    function openTabFromHash() {
-      document.querySelectorAll('.doc .tabs').forEach(function (g) { if (g.selectFromHash) g.selectFromHash(); });
-    }
-    openTabFromHash();
-    window.addEventListener('hashchange', openTabFromHash);
   })();
 </script>
 <script>
@@ -191,6 +189,34 @@ layout: default
     });
     d.appendChild(btn);
   });
+</script>
+<script>
+  // Links into a collapsed document (for example, "What's in the playbook")
+  // open the document first, then jump to the section, on click and on page load.
+  (function () {
+    function openFor(target) {
+      var d = target && target.closest ? target.closest('details') : null;
+      if (d && !d.open) d.open = true;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (!target) return;
+      openFor(target);
+      setTimeout(function () {
+        target.scrollIntoView();
+        if (target.tabIndex < 0) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }, 0);
+    });
+    if (location.hash) {
+      var t = document.getElementById(location.hash.slice(1));
+      if (t) openFor(t);
+    }
+  })();
 </script>
 <script>
   // Open collapsed templates when printing so nothing is hidden on paper, then restore them.
