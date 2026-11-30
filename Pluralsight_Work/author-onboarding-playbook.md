@@ -35,15 +35,16 @@ The team had no single way to onboard authors. Messaging varied from producer to
 
 ## Action
 
-I gathered the existing templates and lab-specific requirements from the team, then wrote the playbook in three parts.
+{:.steps}
+1. **Gathered what the team already had.**
 
-First, reusable message templates for each stage, from first contact to publication, with variants for each lab type. The templates are copy-paste ready, with placeholders for the author's name, lab details, and links, so a producer does not have to draft the same message from scratch.
+   Existing templates and lab-specific requirements, so nothing was written from scratch.
+2. **Wrote the playbook in three parts.**
 
-Second, a review checklist for each lab type, so every producer checks the same requirements. I did not make one generic checklist. Desktop, Code, Hands-on Cloud, and AI-generated labs each have their own tooling, standards, and pitfalls, so each gets its own checklist, at the point of use, not in an appendix.
+   Reusable message templates for each stage, from first contact to publication, with variants for each lab type. A review checklist for each lab type, at the point of use, not in an appendix, because each type has its own tooling, standards, and pitfalls. And a publication workflow, including how to share a lab's public link on publication day.
+3. **Built it into the workflow and kept it current.**
 
-Third, a publication workflow, including how to share a lab's public link on publication day.
-
-I maintain the playbook as tooling and standards change, and use it to onboard authors through scheduled meetings and recorded walkthroughs.
+   I maintain the playbook as tooling and standards change, and use it to onboard authors through scheduled meetings and recorded walkthroughs.
 
 ### Decisions worth naming
 
