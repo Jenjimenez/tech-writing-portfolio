@@ -38,7 +38,7 @@ The team had no single way to onboard authors. Messaging varied from producer to
 {:.steps}
 1. **Gathered what the team already had.**
 
-   Existing templates and lab-specific requirements, so nothing was written from scratch.
+   Existing templates and lab-specific requirements from the team, so nothing was written from scratch. I also reached out to stakeholders across the company, including project managers, to make sure all content was covered, and added the extra content they asked for.
 2. **Wrote the playbook in three parts.**
 
    Reusable message templates for each stage, from first contact to publication, with variants for each lab type. A review checklist for each lab type, at the point of use, not in an appendix, because each type has its own tooling, standards, and pitfalls. And a publication workflow, including how to share a lab's public link on publication day.
