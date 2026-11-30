@@ -53,7 +53,7 @@ What I did not do was write five separate documents, one per lab type, or descri
 
 <p class="evidence-label">Evidence · Excerpt 1 of 2</p>
 
-### Message template: publication
+### Message template: Publication
 
 **Why this excerpt:** publication is the moment the work becomes visible to the author, so the message that goes out then has to carry the lab link, the feedback sheet, and what happens next, with nothing left to draft from scratch.
 
@@ -114,19 +114,17 @@ Standards only stick if they are where the work happens. A playbook that sits ap
 
 Selecting a section opens the full playbook below and jumps to that section.
 
-<div class="contents-list" markdown="1">
-
-- [Intro and purpose](#intro-and-purpose): standardized templates and information for the TCP team.
-- [Publication message template](#publication-message-template): what to send when a lab publishes.
-- [General templates for all lab types](#general-templates-for-all-lab-types): first contact, post-onboarding call, check-ins, and follow-ups.
-- [Desktop labs](#desktop-labs): important information, checklist, and templates.
-- [Code labs](#code-labs): important information, checklist, and templates.
-- [Hands-on cloud labs](#hands-on-cloud-labs): important information, checklist, and templates.
-- [AI-generated labs](#ai-generated-labs): important points, checklist, and review process.
-- [Resources](#playbook-resources): checklists and guides.
-- [Suggested tools](#suggested-tools): text-expansion tools.
-
-</div>
+<table class="contents-table">
+<tr><th scope="row"><a href="#intro-and-purpose">Intro and purpose</a></th><td>Standardized templates and information for the TCP team.</td></tr>
+<tr><th scope="row"><a href="#publication-message-template">Publication message template</a></th><td>What to send when a lab publishes.</td></tr>
+<tr><th scope="row"><a href="#general-templates-for-all-lab-types">General templates for all lab types</a></th><td>First contact, post-onboarding call, check-ins, and follow-ups.</td></tr>
+<tr><th scope="row"><a href="#desktop-labs">Desktop labs</a></th><td>Important information, checklist, and templates.</td></tr>
+<tr><th scope="row"><a href="#code-labs">Code labs</a></th><td>Important information, checklist, and templates.</td></tr>
+<tr><th scope="row"><a href="#hands-on-cloud-labs">Hands-on cloud labs</a></th><td>Important information, checklist, and templates.</td></tr>
+<tr><th scope="row"><a href="#ai-generated-labs">AI-generated labs</a></th><td>Important points, checklist, and review process.</td></tr>
+<tr><th scope="row"><a href="#playbook-resources">Resources</a></th><td>Checklists and guides.</td></tr>
+<tr><th scope="row"><a href="#suggested-tools">Suggested tools</a></th><td>Text-expansion tools.</td></tr>
+</table>
 
 ## Full playbook
 
