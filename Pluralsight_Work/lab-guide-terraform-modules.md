@@ -1,14 +1,13 @@
 ---
+title: "Terraform Lab: from using modules to versioning your own"
 last_updated: 2026-10-14
 ---
+
+# Terraform Lab: from using modules to versioning your own
 
 ## Summary
 
 A hands-on AWS lab that takes learners from using a public Terraform module to building and versioning their own. I tested every step in the lab environment and validated each configuration before publication. The full lab guide follows below.
-
-What I changed in review: [To fill in from my notes: number of steps tested, number of fixes made, and the main fix. Do not publish counts I cannot stand behind.]
-
-# Terraform Lab: from using modules to versioning your own
 
 <div class="case-summary">
   <dl>

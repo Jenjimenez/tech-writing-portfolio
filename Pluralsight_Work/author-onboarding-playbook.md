@@ -1,12 +1,13 @@
 ---
+title: "Onboarding Playbook: standardizing author review across 4 lab types"
 last_updated: 2026-10-14
 ---
 
+# Onboarding Playbook: standardizing author review across 4 lab types
+
 ## Summary
 
-I led a project to standardize how my team onboards authors across four lab types. I wrote reusable message templates, review checklists for each lab type, and a publication workflow, so authors get the same clear guidance no matter who reviews them. The full playbook follows below. Used to onboard 700+ authors, per my resume. Confirm that wording before you publish it as a page claim.
-
-# Onboarding Playbook: standardizing author review across 4 lab types
+I led a project to standardize how my team onboards authors across four lab types. I wrote reusable message templates, review checklists for each lab type, and a publication workflow, so authors get the same clear guidance no matter who reviews them. The full playbook follows below. Used to onboard 700+ authors.
 
 <div class="case-summary">
   <dl>

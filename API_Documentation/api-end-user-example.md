@@ -1,6 +1,9 @@
 ---
+title: "API Reference: End User Schema API"
 last_updated: 2026-10-14
 ---
+
+# API Reference: End User Schema API
 
 <div class="case-summary">
   <dl>
@@ -13,7 +16,6 @@ last_updated: 2026-10-14
   </dl>
 </div>
 
-# API Reference: End User Schema API
 
 > **About this sample**
 >

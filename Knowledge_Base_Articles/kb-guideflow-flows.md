@@ -1,6 +1,9 @@
 ---
+title: "Knowledge Base: Creating Onboarding Flows"
 last_updated: 2026-10-14
 ---
+
+# Knowledge Base: Creating Onboarding Flows
 
 <div class="case-summary">
   <dl>
@@ -13,7 +16,6 @@ last_updated: 2026-10-14
   </dl>
 </div>
 
-# Knowledge Base: Creating Onboarding Flows
 
 > **About this sample**
 >
@@ -83,5 +85,4 @@ Start a flow when the user needs it, such as right after they sign up or when th
 
 ## Additional resources
 
-- [GuideFlow Help Center](https://help.example.com/)
-- [GuideFlow Blog](https://www.example.com/blog/)
+Links to the GuideFlow Help Center and Blog were removed here because the sample uses placeholder addresses that do not lead to a real page.
