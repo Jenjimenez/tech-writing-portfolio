@@ -66,12 +66,25 @@ layout: default
       li.className = 'toc-group-label'; li.textContent = label;
       list.appendChild(li);
     }
-    var splitAt = -1;
-    heads.forEach(function (h, i) { if (h.id === 'full-playbook') splitAt = i; });
+    // Split the rail at the H2 that introduces the full document (the heading
+    // directly before the .full-doc details), whatever the page calls it:
+    // "Full playbook", "Full lab guide", and so on. Falls back to the old
+    // full-playbook id if that heading cannot be found.
+    var splitAt = -1, splitLabel = 'Full playbook';
+    var fullDoc = document.querySelector('.doc .full-doc');
+    if (fullDoc) {
+      var prev = fullDoc.previousElementSibling;
+      while (prev && prev.tagName !== 'H2') prev = prev.previousElementSibling;
+      if (prev) {
+        splitLabel = prev.textContent.trim();
+        heads.forEach(function (h, i) { if (h === prev) splitAt = i; });
+      }
+    }
+    if (splitAt < 0) heads.forEach(function (h, i) { if (h.id === 'full-playbook') splitAt = i; });
     if (splitAt >= 0) {
       addGroup('Case study');
       heads.slice(0, splitAt).forEach(function (h) { addLink(h, h.tagName === 'H3' ? 'sub' : ''); });
-      addGroup('Full playbook');
+      addGroup(splitLabel);
       heads.slice(splitAt + 1).forEach(function (h) { addLink(h, 'sub playbook-item'); });
     } else {
       heads.forEach(function (h) { addLink(h, h.tagName === 'H3' ? 'sub' : ''); });

@@ -1,13 +1,31 @@
 ---
-title: "Terraform Lab: from using modules to versioning your own"
+title: "Terraform lab guide"
 last_updated: 2026-10-14
 ---
 
-# Terraform Lab: from using modules to versioning your own
+# Terraform lab guide
 
-## Summary
+<div class="intro-facts" markdown="1">
+<div class="intro-col" markdown="1">
 
-A hands-on AWS lab that takes learners from using a public Terraform module to building and versioning their own. I tested every step in the lab environment and validated each configuration before publication. The full lab guide follows below.
+I tested and revised a hands-on AWS lab that takes learners from using a public Terraform module to building and versioning their own. The lab builds in stages, from a public module to event notifications to a custom, versioned module, and a single wrong value or an outdated expected output early on can break every step that follows. I ran every step in the lab environment and validated each Terraform configuration before publication, editing the instructions for clarity and consistency. The published lab ends each stage with a checkpoint, so learners can confirm their work before moving on.
+
+</div>
+<div class="facts-col" markdown="1">
+
+<p class="facts-title">At a glance</p>
+
+<table class="facts-table">
+<tr><th scope="row">Role</th><td>Reviewer and editor, Technical Content Producer</td></tr>
+<tr><th scope="row">Audience</th><td>Learners practicing infrastructure as code in a Pluralsight hands-on cloud lab</td></tr>
+<tr><th scope="row">Scope</th><td>One hands-on AWS lab, from a public Terraform module to a custom, versioned module</td></tr>
+<tr><th scope="row">Used for</th><td>A published lab on Pluralsight, with a checkpoint at the end of each stage</td></tr>
+</table>
+
+</div>
+</div>
+
+<p class="full-playbook-cta"><a href="#full-lab-guide"><strong>Read the full lab guide&nbsp;&rarr;</strong></a><span class="full-doc-sub">The complete lab guide, on this page. Selecting a section below opens it and jumps to that section.</span></p>
 
 <div class="case-summary">
   <dl>
@@ -19,19 +37,124 @@ A hands-on AWS lab that takes learners from using a public Terraform module to b
   </dl>
 </div>
 
-<div class="tested-box" id="what-i-tested">
-  <p class="tested-title">What I tested</p>
-  <ul>
-    <li>Ran every step as a learner would, in the lab environment.</li>
-    <li>Validated each Terraform configuration before following the steps that depend on it.</li>
-    <li>Confirmed that plan and apply output match what the guide tells learners to expect, such as <code>Plan: 4 to add</code>.</li>
-    <li>Checked that the Lambda test event and CloudWatch logs show the messages the guide describes.</li>
-  </ul>
+## Goal
+
+The lab builds in stages, from a public module to event notifications to a custom, versioned module. A single wrong value or an outdated expected output early on can break every step that follows. Good would look like a lab where each stage ends with a checkpoint, so learners can confirm their work before moving on.
+
+## Action
+
+{:.steps}
+1. **Ran every step as a learner would.**
+
+   Ran the guide exactly as written, in the lab environment, so any wrong value or outdated expected output surfaced before publication.
+2. **Validated each Terraform configuration.**
+
+   Checked each configuration before following the steps that depend on it, and confirmed plan and apply output match what the guide tells learners to expect, such as `Plan: 4 to add`. Also checked that the Lambda test event and CloudWatch logs show the messages the guide describes.
+3. **Edited the instructions for clarity and consistency.**
+
+   Revised the guide so each stage ends with a checkpoint, so learners can confirm their work before moving on.
+
+<div class="excerpt-box" markdown="1">
+
+<p class="evidence-label">Evidence · Excerpt 1 of 2</p>
+
+### Checkpoint: Verifying the S3 notification end to end
+
+**Why this excerpt:** the notification step is where the whole lab comes together: the bucket, the Lambda, and the permission have to work as one. If any of them is wrong, nothing happens, and the learner has no error to read.
+
+**What it shows:** the guide's end-to-end check, uploading a file to S3 with the AWS CLI, then confirming the invocation in the Monitor tab and the message in CloudWatch logs.
+
+**What it does not prove:** that every learner's notification fires on the first try. It shows the check a learner runs, not the result.
+
+Run the following AWS CLI command to copy a file to S3 and trigger the Lambda:
+
+```bash
+aws s3 cp ../lambda/handler.py s3://$BUCKET_NAME
+```
+
+Select the **Monitor** tab and verify that the **Invocations** graph shows an invocation. Click **View CloudWatch logs**. The function's logs open in a new browser tab. Click the most recent **Log stream** with the following format: `YYYY/MM/DD/[$LATEST]<random-id>`. Verify that the log contains `Received S3 Bucket Notification` and the S3 notification event.
+
+[See the full S3 notification section in the lab guide&nbsp;&rarr;](#provision-an-s3-notification)
+
 </div>
 
-## Getting started
+<div class="excerpt-box" markdown="1">
 
-### Getting to VS Code
+<p class="evidence-label">Evidence · Excerpt 2 of 2</p>
+
+### Moved blocks: Keeping resources when they move into a module
+
+**Why this excerpt:** moving resources into a module is the step most likely to go wrong, because Terraform would normally destroy and recreate them. The guide has to explain why the move is safe, not just what to type.
+
+**What it shows:** the two `moved` blocks and the module configuration that replace the resources in `main.tf`, plus the note that Terraform updates state without destroying and recreating the resources.
+
+**What it does not prove:** that the move worked for every learner. It shows the configuration and the reasoning, not whether a learner's state moved cleanly.
+
+```hcl
+moved {
+  from = aws_lambda_permission.allow_bucket
+  to   = module.s3_notification.aws_lambda_permission.allow_bucket
+}
+
+moved {
+  from = aws_s3_bucket_notification.bucket_notification
+  to   = module.s3_notification.aws_s3_bucket_notification.bucket_notification
+}
+
+module "s3_notification" {
+  source = "s3::https://ps-tf-bucket-<random-id>.s3.us-east-1.amazonaws.com/modules/s3_notification.zip"
+  bucket = {
+    arn = module.s3_bucket.s3_bucket_arn
+    id  = module.s3_bucket.s3_bucket_id
+  }
+  lambda_notification = {
+    arn    = aws_lambda_function.s3_handler.arn
+    events = ["s3:ObjectCreated:*"]
+  }
+}
+```
+
+> **Note:** The `moved` blocks map the existing resource addresses to their new addresses inside the module. This allows Terraform to update the state without destroying and recreating the resources.
+
+[See the full custom module section in the lab guide&nbsp;&rarr;](#create-an-s3-notification-module)
+
+</div>
+
+## Result
+
+The published lab ends each stage with a checkpoint, so learners can confirm their work before moving on. Learners start from a public S3 bucket module, wire up a Lambda notification, then build their own module and pin it to a version, with the guide's expected outputs verified at each step.
+
+## What I learned
+
+A lab that builds in stages needs a checkpoint at the end of each stage. One wrong value early on breaks everything after it, so the guide has to tell learners exactly what to expect, and the person testing it has to follow it exactly as a learner would.
+
+## What's in the lab guide
+
+Selecting a section opens the full lab guide below and jumps to that section.
+
+<table class="contents-table">
+<tr><th scope="row"><a href="#getting-started">Getting started</a></th><td>Opening VS Code and setting up the solution directory.</td></tr>
+<tr><th scope="row"><a href="#getting-to-vs-code">Getting to VS Code</a></th><td>Connecting to the lab environment in the browser.</td></tr>
+<tr><th scope="row"><a href="#set-up-the-solution-directory">Set up the solution directory</a></th><td>Scaffolding the solution files and trusting the workspace.</td></tr>
+<tr><th scope="row"><a href="#using-public-modules">Using public modules</a></th><td>Provisioning an S3 bucket, a Lambda function, and a notification.</td></tr>
+<tr><th scope="row"><a href="#provision-an-s3-bucket">Provision an S3 bucket</a></th><td>Building the bucket with the public S3 bucket module.</td></tr>
+<tr><th scope="row"><a href="#provision-a-lambda-function">Provision a Lambda function</a></th><td>Adding the handler, role, and CloudWatch log group.</td></tr>
+<tr><th scope="row"><a href="#provision-an-s3-notification">Provision an S3 notification</a></th><td>Wiring the bucket to the Lambda and verifying it end to end.</td></tr>
+<tr><th scope="row"><a href="#develop-a-custom-terraform-module">Develop a custom Terraform module</a></th><td>Moving the notification into a module of your own.</td></tr>
+<tr><th scope="row"><a href="#create-an-s3-notification-module">Create an S3 notification module</a></th><td>Replacing hard-coded values with variables.</td></tr>
+<tr><th scope="row"><a href="#use-module-versioning">Use module versioning</a></th><td>Supporting lists, SQS, and a pinned module version.</td></tr>
+</table>
+
+## Full lab guide
+
+<details class="full-doc" markdown="1">
+<summary><strong>Open the full lab guide</strong><span class="full-doc-sub">The complete lab guide, expand to read it on this page.</span></summary>
+
+<div class="full-doc-body" markdown="1">
+
+### Getting started
+
+#### Getting to VS Code
 
 1. On the AWS console home page, click **EC2** to go to the EC2 dashboard.
 2. Click **Instances (running)** to show the EC2 instance set up for this lab.
@@ -48,7 +171,7 @@ A hands-on AWS lab that takes learners from using a public Terraform module to b
 
 The site loads, and VS Code opens in your browser.
 
-### Set up the solution directory
+#### Set up the solution directory
 
 1. In VS Code, click the **Search** bar at the top.
 2. Click **Show and Run Commands**.
@@ -74,9 +197,9 @@ The site loads, and VS Code opens in your browser.
     If the workspace trust prompt does not appear, reload the browser tab.
 9. Select **Trust the authors of all files in the parent folder "cloud_user"**, and then select **Yes, I trust the authors**.
 
-## Using public modules
+### Using public modules
 
-### Provision an S3 bucket
+#### Provision an S3 bucket
 
 1. In the **Explorer**, select the `terraform` folder, and then select **New File**.
 2. Name the file `main.tf`, then press **Enter**.
@@ -206,7 +329,7 @@ The site loads, and VS Code opens in your browser.
 13. Verify that the bucket name begins with `ps-tf-bucket-` and ends with the random eight-character suffix.
 14. Return to VS Code.
 
-### Provision a Lambda function
+#### Provision a Lambda function
 
 1. In the **Explorer** on the left, click the `lambda` folder, and then click **New File**.
 2. Name the file `handler.py`.
@@ -308,7 +431,7 @@ The site loads, and VS Code opens in your browser.
     {'key1': 'value1', 'key2': 'value2', 'key3': 'value3'}
     ```
 
-### Provision an S3 notification
+#### Provision an S3 notification
 
 1. Return to VS Code.
 2. In `main.tf`, add the following Terraform configuration to allow the S3 bucket to invoke the Lambda function:
@@ -379,9 +502,9 @@ The site loads, and VS Code opens in your browser.
 17. Click the most recent **Log stream** with the following format: `YYYY/MM/DD/[$LATEST]<random-id>`.
 18. Verify that the log contains `Received S3 Bucket Notification` and the S3 notification event.
 
-## Develop a custom Terraform module
+### Develop a custom Terraform module
 
-### Create an S3 notification module
+#### Create an S3 notification module
 
 1. Switch back to the browser tab containing VS Code.
 2. In the **EXPLORER** on the left, click the **terraform** folder, and then click the icon for **New Folder...**. Name the folder `modules`.
@@ -568,7 +691,7 @@ The site loads, and VS Code opens in your browser.
     Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
     ```
 
-### Use module versioning
+#### Use module versioning
 
 You will modify the module to use lists of notification configurations, creating a new module version.
 
@@ -691,3 +814,7 @@ You will modify the module to use lists of notification configurations, creating
     Verify that the output shows Terraform downloading the specified module version.
 
     > **Note:** Pinning the module to a specific object version prevents Terraform from using later module changes until you update the version ID.
+
+</div>
+
+</details>
