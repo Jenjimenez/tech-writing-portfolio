@@ -1,12 +1,12 @@
 ---
 wide: true
 image: /assets/og-ai-lab-review.png
-image_alt: "Reviewing AI-generated labs: what I catch and why. A rubric checklist with validation items checked off."
+image_alt: "AI lab review. A rubric checklist with validation items checked off."
 last_updated: 2026-10-19
 description: "How I review AI-generated hands-on labs: a triage-first rubric covering validation, solution hygiene, alignment, and style, with feedback written to improve the prompting, not just the draft."
 ---
 
-# Reviewing AI-Generated Labs: What I Catch and Why
+# AI lab review
 
 <div class="case-summary">
   <dl>
@@ -22,7 +22,7 @@ description: "How I review AI-generated hands-on labs: a triage-first rubric cov
 <p>AI generated the first draft of this lab. I reviewed it, tested it, and wrote the feedback. I made the final decisions about what to fix, what to keep, and what to flag as a prompt problem. AI did not decide what was correct.</p>
 </div>
 
-## How I review: blockers first, content second
+## How I review: Blockers first, content second
 
 AI output gets a triage pass before anything else. If the lab doesn't work, style notes can wait.
 
@@ -58,7 +58,7 @@ AI output gets a triage pass before anything else. If the lab doesn't work, styl
 </div>
 </div>
 
-## In practice: a C# debugging lab
+## In practice: A C# debugging lab
 
 The lab: **Fixing a C# Application with C# Failure Stack Traces**. Learners reproduce crashes, read stack traces, and fix bugs across five steps.
 

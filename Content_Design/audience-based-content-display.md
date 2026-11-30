@@ -6,7 +6,7 @@ last_updated: 2026-11-03
 description: "How I organized in-product help so the right content reached the right user: audience-based display for more than 200 Whatfix content pieces, plus the use-case documentation that kept teams consistent."
 ---
 
-# Showing the Right Help to the Right User: Audience-Based Content Display
+# Audience-based content display
 
 <div class="case-summary">
   <dl>
@@ -17,7 +17,7 @@ description: "How I organized in-product help so the right content reached the r
   </dl>
 </div>
 
-## The design question: who sees what
+## The design question: Who sees what
 
 Content design is often described as words on a page. In this work, the design question came first: which users should see which content, and what should stay out of their way. 
 
@@ -25,7 +25,7 @@ The content was planned: system updates, new features, reminders such as not cli
 
 That decision shaped everything after it. Instead of one undifferentiated library of help, the deployment treated audience as the organizing principle. A flow written for claims adjusters appeared for claims adjusters, and stayed hidden from everyone else.
 
-## The blocker: no identity, no targeting
+## The blocker: No identity, no targeting
 
 Audience-based display depends on knowing who the end user is. That information did not exist in the deployment when the work started, and nothing could be built until the customer exposed user-identifying information.
 
