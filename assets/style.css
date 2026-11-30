@@ -113,6 +113,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Hero */
 .hero { padding-block: clamp(3.5rem, 9vw, 6.5rem) 1rem; }
+.hero-eyebrow { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--insert); margin: 0 0 0.75rem; }
 .hero h1 {
   font-family: var(--heading);
   font-weight: 600;
@@ -754,10 +755,10 @@ a.tag:hover .tag-where { color: var(--link); }
 
 .doc .flag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.65rem; border-radius: 999px; vertical-align: middle; margin-left: 0.5rem; letter-spacing: 0.02em; }
 .doc .flag-required { background: #fbe9e7; color: #b3261e; border: 1px solid #efc5c1; }
-.doc .flag-suggested { background: #edf0f4; color: #566070; border: 1px solid #d8dde4; }
+.doc .flag-suggested { background: #fdf6e3; color: #8a5a00; border: 1px solid #e8c85a; }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) .doc .flag-required { background: #3a1f1c; color: #f08a80; border-color: #6b3a34; }
-:root:not([data-theme="light"]) .doc .flag-suggested { background: #232a35; color: #a3acba; border-color: #2e3542; }
+:root:not([data-theme="light"]) .doc .flag-suggested { background: #2c2413; color: #f2b273; border-color: #6b5a2a; }
 }
 
 .new-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.18rem 0.6rem; border-radius: 999px; background: var(--insert); color: var(--paper); vertical-align: middle; margin-left: 0.5rem; }
@@ -777,8 +778,8 @@ a.tag:hover .tag-where { color: var(--link); }
 .doc .callout-warning { border-left-color: #c98a12; background: #fdf6e3; }
 .doc .callout-warning::before { content: "\26A0"; color: #8a5a00; }
 .doc .callout-warning .callout-title { color: #8a5a00; }
-.doc .callout-key { border-left-color: var(--ink); background: #eef0f4; }
-.doc .callout-key::before { content: "\2699"; color: var(--ink); }
+.doc .callout-key { border-left-color: var(--ink); background: #eef0f4; padding-left: 3.5rem; }
+.doc .callout-key::before { content: "\2699"; color: var(--ink); font-size: 1.6rem; left: 0.85rem; top: 0.8rem; }
 .doc .callout-key .callout-title { color: var(--ink); }
 .doc .callout-tip { border-left-color: #1a7f37; background: #eaf7ee; }
 .doc .callout-tip::before { content: "\2726"; color: #1a7f37; }
@@ -861,3 +862,30 @@ a.tag:hover .tag-where { color: var(--link); }
   .doc .tab-panel[hidden] { display: block; }
   .doc .callout { break-inside: avoid; }
 }
+
+/* Homepage sample tiles: Goal / Result / Outcome on their own lines, label in aqua green */
+.sample-goal, .sample-result, .sample-outcome { margin-top: 0.35rem !important; }
+.sample-goal strong, .sample-result strong, .sample-outcome strong { color: var(--insert); }
+
+/* Subheadings under a page title: aqua for a question, red for a blocker */
+.subhead { font-weight: 600; font-size: 0.95rem; margin: -0.5rem 0 1rem; }
+.subhead-aqua { color: var(--insert); }
+.subhead-red { color: #b3261e; }
+
+/* Key point tile: one highlighted point per section, not a tile for every line */
+.key-tile { margin: 1rem 0; padding: 0.9rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--insert); border-radius: 4px; }
+.key-tile strong { color: var(--insert); }
+
+/* Why tile (AWS lab edit): full width under Original + Revised, different highlight */
+.why-tile { margin: 0 0 1.5rem; padding: 0.9rem 1rem; background: var(--callout); border: 1px solid var(--rule); border-left: 3px solid var(--insert); border-radius: 0 4px 4px 0; }
+.why-tile .why-label { margin: 0 0 0.35rem !important; font-weight: 600; font-size: 0.85rem; color: var(--insert); }
+.why-tile p:last-child { margin-bottom: 0; }
+
+/* Full document (Confluence-style, collapsible): case study on top, doc below */
+.full-doc { margin: 2rem 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+.full-doc > summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 600; list-style: none; }
+.full-doc > summary::-webkit-details-marker { display: none; }
+.full-doc > summary::before { content: "\25B8\00a0"; color: var(--insert); }
+.full-doc[open] > summary::before { content: "\25BE\00a0"; }
+.full-doc .full-doc-body { border-top: 1px solid var(--rule); padding: 1.25rem 1.5rem; max-height: 42rem; overflow-y: auto; background: var(--paper); border-radius: 0 0 6px 6px; }
+.full-doc .full-doc-body h2 { font-size: 1.25rem; }

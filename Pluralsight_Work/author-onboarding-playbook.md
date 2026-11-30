@@ -1,9 +1,9 @@
 ---
-title: "Onboarding Playbook: standardizing author review across 4 lab types"
+title: "Onboarding playbook"
 last_updated: 2026-10-14
 ---
 
-# Onboarding Playbook: standardizing author review across 4 lab types
+# Onboarding playbook
 
 ## Summary
 
@@ -20,6 +20,31 @@ I led a project to standardize how my team onboards authors across four lab type
   </dl>
   <p class="case-note">Internal links and identifiers have been removed.</p>
 </div>
+
+## What I did and why
+
+The team had no single way to onboard authors. Messaging varied from producer to producer, the author experience was inconsistent, and it was easy to miss critical setup steps.
+
+**What I did:**
+
+- Gathered the existing templates and lab-specific requirements from the team.
+- Wrote this playbook: reusable message templates for each stage, from first contact to publication, with variants for each lab type.
+- Wrote a review checklist for each lab type, so every producer checks the same requirements.
+- Wrote a publication workflow, including how to share a lab's public link on publication day.
+- I maintain the playbook as tooling and standards change, and use it to onboard authors through scheduled meetings and recorded walkthroughs.
+
+**Why it worked:** the playbook lives in the workflow, not in a separate document. Producers are prompted to follow it when they are assigned a lab, and again when they publish it.
+
+**Outcome:** used to onboard 700+ authors, and built into every Technical Content Producer's workflow.
+
+## What I learned
+
+Standards only stick if they are where the work happens. A playbook that sits apart gets ignored. One that is prompted at assignment and at publication gets used.
+
+<details class="full-doc" markdown="1">
+<summary>Read the full playbook</summary>
+
+<div class="full-doc-body" markdown="1">
 
 ## Intro and purpose
 
@@ -664,3 +689,7 @@ You can use text-expansion tools to add templates more easily.
 - Typinator for Mac
 - AutoHotkey for Windows
 - If neither of those works for you, there are [text-expander alternatives](https://alternativeto.net/category/productivity/text-expander/) for Windows, macOS, and Linux.
+
+</div>
+
+</details>
