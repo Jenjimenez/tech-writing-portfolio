@@ -618,11 +618,12 @@ a.tag:hover .tag-where { color: var(--link); }
 .toc-mobile summary { cursor: pointer; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.6rem; list-style: none; }
 .toc-mobile summary::-webkit-details-marker { display: none; }
 .toc-burger { font-size: 1.1rem; line-height: 1; flex: none; }
-.toc-mobile ul { list-style: none; margin: 0; padding: 0 1rem 0.9rem; display: grid; gap: 0.5rem; font-size: 0.95rem; }
+.toc-mobile ul { list-style: none; margin: 0; padding: 0 1rem 0.9rem; display: grid; gap: 0.4rem; font-size: 0.95rem; }
 .toc-mobile li.sub { padding-left: 0.9rem; font-size: 0.9rem; }
 .toc-mobile a { text-decoration: none; }
 @media (max-width: 1000px) {
-  .toc-mobile-wrap { position: sticky; top: 0; z-index: 20; }
+  /* Not sticky: it shared top:0 with the sticky site header, so the two overlapped and sliced lines of text in half. */
+  .toc-mobile-wrap { position: static; }
   .toc-mobile { display: block; box-shadow: 0 6px 18px -12px rgba(0,0,0,0.35); }
   .toc-mobile ul { max-height: calc(100svh - 5rem); overflow-y: auto; }
   .doc h2[id], .doc h3[id] { scroll-margin-top: 3.75rem; }
@@ -688,7 +689,11 @@ a.tag:hover .tag-where { color: var(--link); }
 .doc .intro-facts { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 2rem; align-items: stretch; margin: 1.5rem 0; }
 .doc .intro-col { align-self: center; }
 .doc .intro-col p { margin: 0; }
-.doc .facts-col { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--insert); border-radius: 6px; padding: 1.1rem 1.25rem; }
+.doc .facts-col { align-self: center; }
+.doc .facts-table { width: 100%; border-collapse: collapse; }
+.doc .facts-table th, .doc .facts-table td { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; font-size: 0.95rem; }
+.doc .facts-table tr:last-child th, .doc .facts-table tr:last-child td { border-bottom: 0; }
+.doc .facts-table th { width: 30%; font-weight: 600; padding-right: 1rem; }
 .doc .facts-title { margin: 0 0 0.6rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--insert); }
 .doc .facts-col ul { margin: 0; padding-left: 1.1rem; }
 @media (max-width: 760px) { .doc .intro-facts { grid-template-columns: 1fr; } }
@@ -697,15 +702,32 @@ a.tag:hover .tag-where { color: var(--link); }
 .doc .full-playbook-cta a { font-weight: 600; }
 .doc .full-playbook-cta .full-doc-sub { display: block; margin-top: 0.25rem; font-size: 0.9rem; color: var(--muted); }
 /* Playbook round 2: grouped table of contents, Case study / Full playbook */
-.toc .toc-group-label { list-style: none; margin: 0.9rem 0 0.3rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.toc .toc-group-label { list-style: none; margin: 0.9rem 0 0.3rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--insert); }
+.toc .toc-group-label:not(:first-child) { border-top: 1px solid var(--rule); padding-top: 0.75rem; }
 .toc .toc-group-label:first-child { margin-top: 0; }
 .toc li.playbook-item { padding-left: 0.85rem; border-left: 1px dashed var(--rule); }
 .toc li.playbook-item a { font-size: 0.85rem; }
 .doc .full-doc-body h3 { font-size: 1.25rem; }
+
+/* Playbook: each evidence excerpt sits in one box, with a link to the doc */
+.doc .excerpt-box { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--insert); border-radius: 6px; padding: 1.1rem 1.25rem; margin: 1.25rem 0; }
+/* The checklist excerpt already carries its own square markers, so the
+   list itself must not add bullets, or every item shows two markers. */
+.doc .excerpt-box ul { list-style: none; padding-left: 0; }
+/* Long template lines wrap inside the box instead of running off the edge. */
+.doc .excerpt-box pre { white-space: pre-wrap; word-break: break-word; }
+.doc .excerpt-box h3 { margin-top: 0; }
+.doc .excerpt-box pre { margin-bottom: 0.75rem; }
+/* Playbook: What's in the playbook is a styled contents box, not plain bullets */
+.doc .contents-list { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.25rem 1.25rem; margin: 1rem 0 1.5rem; }
+.doc .contents-list ul { list-style: none; padding-left: 0; margin: 0; }
+.doc .contents-list li { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.doc .contents-list li:last-child { border-bottom: 0; }
 .full-doc { margin: 1.5rem 0; }
 .full-doc > summary { cursor: pointer; display: block; padding: 1rem 1.25rem; font-weight: 600; list-style: none; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); }
 .full-doc > summary::-webkit-details-marker { display: none; }
-.full-doc > summary::before { content: none; }
+.full-doc > summary::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.6rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-1px) rotate(-45deg); transition: transform 0.15s ease; }
+.full-doc[open] > summary::before { transform: translateY(-1px) rotate(45deg); }
 .full-doc .full-doc-sub { display: block; margin-top: 0.25rem; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
 .full-doc .full-doc-body { border-top: 1px solid var(--rule); padding: 1.25rem 1.5rem; max-height: 42rem; overflow-y: auto; background: var(--paper); border-radius: 0 0 6px 6px; }
 .full-doc .full-doc-body h2 { font-size: 1.25rem; }

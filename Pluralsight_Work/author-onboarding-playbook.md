@@ -15,15 +15,17 @@ I led the project to **standardize how authors are onboarded** at Pluralsight, w
 
 <p class="facts-title">At a glance</p>
 
-- **Role:** Project lead and author, Technical Content Producer
-- **Audience:** New lab authors, and the Technical Content Producers who onboard them
-- **Scope:** One playbook across four lab types: Desktop, Code, Hands-on Cloud, AI-generated
-- **Used for:** Onboarding 700+ authors; built into every Technical Content Producer workflow
+<table class="facts-table">
+<tr><th scope="row">Role</th><td>Project lead and author, Technical Content Producer</td></tr>
+<tr><th scope="row">Audience</th><td>New lab authors, and the Technical Content Producers who onboard them</td></tr>
+<tr><th scope="row">Scope</th><td>One playbook across four lab types: Desktop, Code, Hands-on Cloud, AI-generated</td></tr>
+<tr><th scope="row">Used for</th><td>Onboarding 700+ authors; built into every Technical Content Producer workflow</td></tr>
+</table>
 
 </div>
 </div>
 
-<p class="full-playbook-cta"><a href="#full-playbook"><strong>Read the full playbook &rarr;</strong></a><span class="full-doc-sub">The complete document, on this page. Selecting a section below opens it and jumps to that section.</span></p>
+<p class="full-playbook-cta"><a href="#full-playbook"><strong>Read the full playbook&nbsp;&rarr;</strong></a><span class="full-doc-sub">The complete document, on this page. Selecting a section below opens it and jumps to that section.</span></p>
 
 <p class="case-note">Internal links and identifiers have been removed.</p>
 
@@ -47,6 +49,8 @@ I maintain the playbook as tooling and standards change, and use it to onboard a
 
 What I did not do was write five separate documents, one per lab type, or describe the templates in prose instead of giving producers the text to use. One playbook, with the templates ready to copy, was the structure that stuck.
 
+<div class="excerpt-box" markdown="1">
+
 <p class="evidence-label">Evidence · Excerpt 1 of 2</p>
 
 ### Message template: publication
@@ -69,6 +73,12 @@ Feedback Sheet: Feedback sheet URL
 CC: <@PC>
 ```
 
+[See the full publication template in the playbook&nbsp;&rarr;](#publication-message-template)
+
+</div>
+
+<div class="excerpt-box" markdown="1">
+
 <p class="evidence-label">Evidence · Excerpt 2 of 2</p>
 
 ### Checklist: Desktop labs, before review
@@ -83,6 +93,10 @@ CC: <@PC>
 - ☐ Environment setup: inspect the .zip files to confirm no credentials or proxy information remain and that Springtail services are not commented out.
 - ☐ Checklist compliance: check that the author completed all items on the Desktop Labs Checklist.
 - ☐ Testing: test the lab as a learner.
+
+[See the full Desktop labs checklist in the playbook&nbsp;&rarr;](#desktop-labs)
+
+</div>
 
 ## Result
 
@@ -100,6 +114,8 @@ Standards only stick if they are where the work happens. A playbook that sits ap
 
 Selecting a section opens the full playbook below and jumps to that section.
 
+<div class="contents-list" markdown="1">
+
 - [Intro and purpose](#intro-and-purpose): standardized templates and information for the TCP team.
 - [Publication message template](#publication-message-template): what to send when a lab publishes.
 - [General templates for all lab types](#general-templates-for-all-lab-types): first contact, post-onboarding call, check-ins, and follow-ups.
@@ -107,8 +123,10 @@ Selecting a section opens the full playbook below and jumps to that section.
 - [Code labs](#code-labs): important information, checklist, and templates.
 - [Hands-on cloud labs](#hands-on-cloud-labs): important information, checklist, and templates.
 - [AI-generated labs](#ai-generated-labs): important points, checklist, and review process.
-- [Resources](#resources): checklists and guides.
+- [Resources](#playbook-resources): checklists and guides.
 - [Suggested tools](#suggested-tools): text-expansion tools.
+
+</div>
 
 ## Full playbook
 
@@ -738,7 +756,7 @@ Follow these steps to review an AI-generated lab:
 </div>
 
 
-### Resources
+### Resources {#playbook-resources}
 
 #### Desktop labs
 
