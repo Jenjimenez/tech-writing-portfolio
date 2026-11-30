@@ -33,7 +33,6 @@ An onboarding flow is a short, interactive walkthrough that shows new users how 
 1. [Create an onboarding flow](#create-an-onboarding-flow)
 1. [Best practices](#best-practices)
 1. [Troubleshooting](#troubleshooting)
-1. [Additional resources](#additional-resources)
 
 ## What a flow is
 
@@ -83,6 +82,3 @@ Start a flow when the user needs it, such as right after they sign up or when th
 
 **Solution:** Check the page's CSS and JavaScript for conflicts, and adjust the timing or placement of the step.
 
-## Additional resources
-
-Links to the GuideFlow Help Center and Blog were removed here because the sample uses placeholder addresses that do not lead to a real page.

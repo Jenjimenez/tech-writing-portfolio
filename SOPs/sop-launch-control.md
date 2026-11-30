@@ -23,7 +23,7 @@ last_updated: 2026-10-14
 > - **Audience:** Sales representatives and acquisitions managers at a real estate company
 > - **My role:** Wrote this procedure as a freelance technical writer
 
-_Last updated: January 19, 2025_
+_Last updated: October 14, 2026_
 
 ## Table of contents
 

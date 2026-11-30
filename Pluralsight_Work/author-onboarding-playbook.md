@@ -36,6 +36,8 @@ These templates are designed to be high-level and flexible.
 
 ### Handy resources
 
+These are internal Pluralsight resources, so they are listed here without links.
+
 - Hands-on content standards
 - Slides standards and guidelines
 - Video content standards

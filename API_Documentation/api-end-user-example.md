@@ -286,7 +286,7 @@ curl https://api.example.com/v1/accounts/acme-123/endUserSchema/department \
 {
   "error": {
     "code": "FIELD_NOT_FOUND",
-    "message": "No field named 'departmnet' exists in this account's end user schema."
+    "message": "No field named 'department' exists in this account's end user schema."
   }
 }
 ```
