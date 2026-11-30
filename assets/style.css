@@ -680,6 +680,20 @@ a.tag:hover .tag-where { color: var(--link); }
 .doc .case-note { margin: 1rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; font-style: italic; }
 @media (max-width: 760px) { .doc .case-summary dl > div { grid-template-columns: 1fr; } }
 
+/* Playbook case study: match the approved layout proposal */
+.doc .case-lede { font-size: 1.2rem; line-height: 1.6; color: var(--muted); max-width: var(--measure); }
+.doc .case-lede strong { color: var(--ink); }
+.doc .case-summary-title { margin: 0 0 0.75rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--insert); }
+.doc .page-links { margin: 1.5rem 0; padding: 0.85rem 1.1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; font-size: 0.95rem; }
+.doc .page-links p { margin: 0; }
+.doc .excerpt { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--insert); border-radius: 0 6px 6px 0; }
+.doc .excerpt h3 { margin-top: 0; }
+.doc .excerpt pre { margin-bottom: 0; }
+.doc .contents-list { margin: 1rem 0 1.5rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.doc .contents-list ul { margin: 0; }
+.full-doc > summary { font-size: 1.05rem; border: 2px solid var(--insert); border-radius: 6px; background: var(--surface); color: var(--insert); }
+.full-doc > summary:hover { background: var(--callout); }
+
 /* "What I tested" box */
 .doc .tested-box { margin: 0 0 2rem; padding: 1rem 1.25rem; background: var(--callout); border-left: 3px solid var(--insert); border-radius: 0 4px 4px 0; }
 .doc .tested-title { margin: 0 0 0.4rem; font-weight: 600; }
@@ -890,28 +904,4 @@ a.tag:hover .tag-where { color: var(--link); }
 .full-doc .full-doc-body { border-top: 1px solid var(--rule); padding: 1.25rem 1.5rem; max-height: 42rem; overflow-y: auto; background: var(--paper); border-radius: 0 0 6px 6px; }
 .full-doc .full-doc-body h2 { font-size: 1.25rem; }
 
-/* Playbook case study: Goal / Action / Result / What I learned as 2x2 tiles */
-.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-.study-tile { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 1.1rem 1.25rem; border-top: 3px solid var(--insert); }
-.study-tile h3 { margin: 0 0 0.6rem; font-size: 1.05rem; }
-.study-tile p, .study-tile ul { margin: 0; font-size: 0.95rem; }
-.study-tile ul { padding-left: 1.25rem; display: grid; gap: 0.4rem; }
-.study-goal { border-top-color: var(--insert); }
-.study-goal h3 { color: var(--insert); }
-.study-action { border-top-color: #1d5fb8; }
-.study-action h3 { color: #1d5fb8; }
-.study-result { border-top-color: #1a7f37; }
-.study-result h3 { color: #1a7f37; }
-.study-learned { border-top-color: #c98a12; }
-.study-learned h3 { color: #8a5a00; }
-@media (max-width: 760px) { .study-grid { grid-template-columns: 1fr; } }
 
-/* Full doc blocks: Important information as a blue callout, TCP checklist as a teal block */
-.doc h3.important-head { color: #1d5fb8; }
-.doc h3.important-head + ul { background: #eef3fc; border: 1px solid #c9d8f2; border-left: 3px solid #1d5fb8; border-radius: 0 4px 4px 0; padding: 1rem 1.25rem 1rem 2.25rem; margin: 0.75rem 0 1.5rem; }
-.doc h3.checklist-head { color: var(--insert); }
-.doc h3.checklist-head + ul { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--insert); border-radius: 4px; padding: 1rem 1.25rem 1rem 2.25rem; margin: 0.75rem 0 1.5rem; list-style: none; }
-.doc h3.checklist-head + ul > li { position: relative; margin-bottom: 0.5rem; }
-.doc h3.checklist-head + ul > li::before { content: "\2713"; position: absolute; left: -1.5rem; top: 0; color: var(--insert); font-weight: 700; }
-.doc h3.checklist-head + ul ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.25rem; }
-.doc h3.checklist-head + ul ul li::before { content: none; }
