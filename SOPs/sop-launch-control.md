@@ -1,9 +1,9 @@
 ---
-title: "SOP: Texting Potential Leads in Launch Control"
+title: "SOP: Texting potential leads"
 last_updated: 2026-10-14
 ---
 
-# SOP: Texting Potential Leads in Launch Control
+# SOP: Texting potential leads
 
 <div class="case-summary">
   <dl>
