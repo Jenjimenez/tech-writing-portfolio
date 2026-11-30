@@ -1,4 +1,5 @@
 ---
+title: "VM assertions guide"
 last_updated: 2026-10-14
 ---
 # VM assertions guide

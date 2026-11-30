@@ -1,4 +1,5 @@
 ---
+title: "AI lab review"
 wide: true
 image: /assets/og-ai-lab-review.png
 image_alt: "AI lab review. A rubric checklist with validation items checked off."

@@ -1,4 +1,5 @@
 ---
+title: "Audience-based content display"
 wide: true
 image: /assets/og-content-design.png
 image_alt: "Showing the right help to the right user. Audience-based content display for more than 200 Whatfix content pieces, shown to the right role at the right time."
