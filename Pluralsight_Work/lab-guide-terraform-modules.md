@@ -1,6 +1,6 @@
 ---
 title: "Terraform lab guide"
-last_updated: 2026-10-14
+last_updated: 2026-12-01
 ---
 
 # Terraform lab guide

@@ -1,6 +1,6 @@
 ---
 title: "SOP: Texting potential leads"
-last_updated: 2026-10-14
+last_updated: 2026-12-01
 ---
 # SOP: Texting potential leads
 

@@ -1,6 +1,6 @@
 ---
 title: "Knowledge base: Creating onboarding flows"
-last_updated: 2026-10-14
+last_updated: 2026-12-01
 ---
 # Knowledge base: Creating onboarding flows
 

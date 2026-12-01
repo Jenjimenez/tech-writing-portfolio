@@ -3,7 +3,7 @@ title: "Audience-based content display"
 wide: true
 image: /assets/og-content-design.png
 image_alt: "Showing the right help to the right user. Audience-based content display for more than 200 Whatfix content pieces, shown to the right role at the right time."
-last_updated: 2026-11-03
+last_updated: 2026-12-01
 description: "How I organized in-product help so the right content reached the right user: audience-based display for more than 200 Whatfix content pieces, plus the use-case documentation that kept teams consistent."
 ---
 

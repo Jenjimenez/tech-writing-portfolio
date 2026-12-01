@@ -3,7 +3,7 @@ title: "AI lab review"
 wide: true
 image: /assets/og-ai-lab-review.png
 image_alt: "AI lab review. A rubric checklist with validation items checked off."
-last_updated: 2026-10-19
+last_updated: 2026-12-01
 description: "How I review AI-generated hands-on labs: a triage-first rubric covering validation, solution hygiene, alignment, and style, with feedback written to improve the prompting, not just the draft."
 ---
 

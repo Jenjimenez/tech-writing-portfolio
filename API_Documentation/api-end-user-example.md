@@ -1,6 +1,6 @@
 ---
 title: "API reference: End User Schema API"
-last_updated: 2026-10-14
+last_updated: 2026-12-01
 ---
 # API reference: End User Schema API
 
