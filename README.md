@@ -1,4 +1,4 @@
-# Jennifer Botia: Technical writing portfolio
+# Jennifer Botia: Technical content strategy portfolio
 
 Source for my technical content and writing portfolio, hosted with GitHub Pages:
 **https://jenjimenez.github.io/tech-writing-portfolio/**
