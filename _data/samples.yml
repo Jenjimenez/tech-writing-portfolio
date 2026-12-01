@@ -5,6 +5,8 @@
   title: "Audience-based content display"
 - url: /Pluralsight_Work/author-onboarding-playbook.html
   title: "Onboarding playbook"
+- url: /Product_Teardown/pinterest-teardown.html
+  title: "Pinterest teardown: Saving a Pin to your device"
 - url: /Pluralsight_Work/before-and-after-lab-edit.html
   title: "AWS lab edit: 6 clarity fixes before publication"
 - url: /Pluralsight_Work/lab-guide-terraform-modules.html

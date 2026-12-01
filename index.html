@@ -64,13 +64,14 @@ layout: default
     <button type="button" class="filter-btn" data-filter="devdocs" aria-pressed="false">Developer documentation</button>
     <button type="button" class="filter-btn" data-filter="learning" aria-pressed="false">Learning and user guidance</button>
     <button type="button" class="filter-btn" data-filter="ops" aria-pressed="false">Content operations</button>
+    <button type="button" class="filter-btn" data-filter="product" aria-pressed="false">Product teardown</button>
   </div>
   <p class="filter-status" aria-live="polite"></p>
 </div>
 
 <section id="pluralsight-work" class="wrap section sample-group" aria-labelledby="work-heading">
   <h2 id="work-heading">Featured work</h2>
-  <p class="section-intro">Three case studies that show how I work. Each one opens with a short note on who it is for and what I did. Published labs on Pluralsight show an overview to everyone; taking the full lab needs a subscription.</p>
+  <p class="section-intro">Three case studies and one teardown that show how I work. Each one opens with a short note on who it is for and what I did. Published labs on Pluralsight show an overview to everyone; taking the full lab needs a subscription.</p>
 
   <ol class="samples">
     <li class="sample" data-types="editing devdocs">
@@ -109,6 +110,19 @@ layout: default
         <div><dt>Audience</dt><dd>Technical Content Producers</dd></div>
         <div><dt>My role</dt><dd>Led the project and wrote the playbook</dd></div>
         <div><dt>Topics</dt><dd>Workflow design, content standards</dd></div>
+      </dl>
+    </li>
+    <li class="sample" data-types="product">
+      <div class="sample-main">
+        <h3><a href="{{ '/Product_Teardown/pinterest-teardown.html' | relative_url }}">Pinterest teardown: Saving a Pin to your device</a> <span class="new-badge">New</span></h3>
+        <p>A speculative teardown of one flow in the Pinterest app: saving an image to my device. The download option existed all along, I just could not find it.</p>
+        <p class="sample-goal"><strong>Goal:</strong> find why getting an image out of the app meant screenshot and crop.</p>
+        <p class="sample-result"><strong>Result:</strong> a proposal in three parts, each with its tradeoff, and a correction: the problem is discoverability, not absence.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Audience</dt><dd>Pinterest users saving inspiration for projects</dd></div>
+        <div><dt>My role</dt><dd>Teardown author, based on my own use</dd></div>
+        <div><dt>Topics</dt><dd>Product teardown, discoverability, user research</dd></div>
       </dl>
     </li>
   </ol>
