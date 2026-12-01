@@ -64,11 +64,13 @@ What I did not do was write the guide as a list of commands. The worked example 
 
 ### Example: One assertion, start to finish
 
-**Why this excerpt:** this is the part of the guide where the rule becomes concrete: one command, two outcomes, and the exit code is the only thing that decides whether the learner's work passes.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>this is the part of the guide where the rule becomes concrete: one command, two outcomes, and the exit code is the only thing that decides whether the learner's work passes.</td></tr>
+<tr><th scope="row">What it shows</th><td>the <code>which git</code> check, the failure feedback learners see, and the table of both outcomes, with the command to verify each outcome on the VM.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that the check works for every task. It shows one check verified both ways, not a guarantee for other commands.</td></tr>
+</table>
 
-**What it shows:** the `which git` check, the failure feedback learners see, and the table of both outcomes, with the command to verify each outcome on the VM.
-
-**What it does not prove:** that the check works for every task. It shows one check verified both ways, not a guarantee for other commands.
+<div class="excerpt-content" markdown="1">
 
 This example follows a single assertion through both outcomes. The learner's task is to install Git on the Ubuntu VM.
 
@@ -116,6 +118,8 @@ The `which` command prints the path to a program and returns exit code `0` if th
 
 If the command returns `0` before the task is complete, the assertion would pass for a learner who hasn't done the work. Choose a more specific check.
 
+</div>
+
 [See the full example in the guide&nbsp;&rarr;](#example-one-assertion-start-to-finish)
 
 </div>
@@ -126,11 +130,13 @@ If the command returns `0` before the task is complete, the assertion would pass
 
 ### Test VM assertions
 
-**Why this excerpt:** testing is where an assertion earns its keep. An author has to see it fail before the task is done and pass after, or the check proves nothing.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>testing is where an assertion earns its keep. An author has to see it fail before the task is done and pass after, or the check proves nothing.</td></tr>
+<tr><th scope="row">What it shows</th><td>the 11-step procedure in Labs Builder: fail first, complete the task, check again, and repeat for each assertion.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that every assertion in a lab was tested this way. It shows the procedure, not a test log.</td></tr>
+</table>
 
-**What it shows:** the 11-step procedure in Labs Builder: fail first, complete the task, check again, and repeat for each assertion.
-
-**What it does not prove:** that every assertion in a lab was tested this way. It shows the procedure, not a test log.
+<div class="excerpt-content" markdown="1">
 
 Before you publish the lab, test each assertion to confirm that it fails and passes under the expected conditions.
 
@@ -149,6 +155,8 @@ To test your assertions:
 11. Repeat steps 8 through 10 for each assertion.
 
 When possible, also complete the lab as a learner would. This helps confirm that each assertion passes because the intended task was completed, not because of an unintended condition in the environment.
+
+</div>
 
 [See the full testing procedure in the guide&nbsp;&rarr;](#test-vm-assertions)
 

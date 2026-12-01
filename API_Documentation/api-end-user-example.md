@@ -64,11 +64,13 @@ What I did not do was list the endpoints first and leave authentication and erro
 
 ### Errors
 
-**Why this excerpt:** a developer usually reads a reference because something went wrong, so the error section has to say what to build on and what will change.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>a developer usually reads a reference because something went wrong, so the error section has to say what to build on and what will change.</td></tr>
+<tr><th scope="row">What it shows</th><td>the error body format, with a worked example, and the rule to use <code>code</code> for logic and <code>message</code> for troubleshooting.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that these are the only errors. Each endpoint section carries its own example errors.</td></tr>
+</table>
 
-**What it shows:** the error body format, with a worked example, and the rule to use `code` for logic and `message` for troubleshooting.
-
-**What it does not prove:** that these are the only errors. Each endpoint section carries its own example errors.
+<div class="excerpt-content" markdown="1">
 
 When a request fails, the response body includes an error code and a message that explains what went wrong:
 
@@ -83,6 +85,8 @@ When a request fails, the response body includes an error code and a message tha
 
 Use `code` to handle errors in your integration, and show or log `message` to help with troubleshooting. Messages can change over time, so don't build logic that depends on their exact wording.
 
+</div>
+
 [See the full errors section in the reference&nbsp;&rarr;](#errors)
 
 </div>
@@ -93,11 +97,13 @@ Use `code` to handle errors in your integration, and show or log `message` to he
 
 ### Add or update custom fields
 
-**Why this excerpt:** this endpoint shows the reference's hardest judgment call: one endpoint that both adds and updates, and a 50-field limit that shapes how developers use it.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>this endpoint shows the reference's hardest judgment call: one endpoint that both adds and updates, and a 50-field limit that shapes how developers use it.</td></tr>
+<tr><th scope="row">What it shows</th><td>the PUT request, the field object table, the curl example, the response, and the 400 error for an unsupported type.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that the examples cover every field type. They show the pattern, not an exhaustive list.</td></tr>
+</table>
 
-**What it shows:** the PUT request, the field object table, the curl example, the response, and the 400 error for an unsupported type.
-
-**What it does not prove:** that the examples cover every field type. They show the pattern, not an exhaustive list.
+<div class="excerpt-content" markdown="1">
 
 Adds one or more custom fields to the end user schema. If a field with the same name already exists, GuideFlow updates it instead, so you can use this endpoint for both tasks.
 
@@ -178,6 +184,8 @@ curl -X PUT https://api.example.com/v1/accounts/acme-123/endUserSchema \
   }
 }
 ```
+
+</div>
 
 [See the full endpoint in the reference&nbsp;&rarr;](#add-or-update-custom-fields)
 

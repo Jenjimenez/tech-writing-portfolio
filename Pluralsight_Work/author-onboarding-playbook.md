@@ -56,11 +56,13 @@ What I did not do was write five separate documents, one per lab type, or descri
 
 ### Message template: Publication
 
-**Why this excerpt:** publication is the moment the work becomes visible to the author, so the message that goes out then has to carry the lab link, the feedback sheet, and what happens next, with nothing left to draft from scratch.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>publication is the moment the work becomes visible to the author, so the message that goes out then has to carry the lab link, the feedback sheet, and what happens next, with nothing left to draft from scratch.</td></tr>
+<tr><th scope="row">What it shows</th><td>the exact wording a producer sends, with placeholders for the lab link and feedback sheet, and a short action-items note pointing the author to suggested fixes in the feedback sheet.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that the author read the message or acted on the suggestions. It shows the intended wording, not whether it was followed. The full template is in the playbook document below.</td></tr>
+</table>
 
-**What it shows:** the exact wording a producer sends, with placeholders for the lab link and feedback sheet, and a short action-items note pointing the author to suggested fixes in the feedback sheet.
-
-**What it does not prove:** that the author read the message or acted on the suggestions. It shows the intended wording, not whether it was followed. The full template is in the playbook document below.
+<div class="excerpt-content" markdown="1">
 
 ```text
 <@author>, thank you for all your hard work! The lab is now published!
@@ -74,6 +76,8 @@ Feedback Sheet: Feedback sheet URL
 CC: <@PC>
 ```
 
+</div>
+
 [See the full publication template in the playbook&nbsp;&rarr;](#publication-message-template)
 
 </div>
@@ -84,16 +88,20 @@ CC: <@PC>
 
 ### Checklist: Desktop labs, before review
 
-**Why this excerpt:** Desktop labs show the checklist pattern the other lab types follow. One list, four checks, run before review, so a producer does not have to remember what to verify for each lab type.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>Desktop labs show the checklist pattern the other lab types follow. One list, four checks, run before review, so a producer does not have to remember what to verify for each lab type.</td></tr>
+<tr><th scope="row">What it shows</th><td>the four checks in order, outline and instruction alignment, environment setup, checklist compliance, and testing the lab as a learner, with the environment check calling out the two things that most often go wrong, leftover credentials and commented-out services.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that every lab passed, or how often a check caught an issue. It shows the checks a producer runs, not the results. The full checklists for all four lab types are in the playbook document below.</td></tr>
+</table>
 
-**What it shows:** the four checks in order, outline and instruction alignment, environment setup, checklist compliance, and testing the lab as a learner, with the environment check calling out the two things that most often go wrong, leftover credentials and commented-out services.
-
-**What it does not prove:** that every lab passed, or how often a check caught an issue. It shows the checks a producer runs, not the results. The full checklists for all four lab types are in the playbook document below.
+<div class="excerpt-content" markdown="1">
 
 - ☐ Outline and instruction alignment: lab instructions cover all key objectives from the Outline.
 - ☐ Environment setup: inspect the .zip files to confirm no credentials or proxy information remain and that Springtail services are not commented out.
 - ☐ Checklist compliance: check that the author completed all items on the Desktop Labs Checklist.
 - ☐ Testing: test the lab as a learner.
+
+</div>
 
 [See the full Desktop labs checklist in the playbook&nbsp;&rarr;](#desktop-labs)
 

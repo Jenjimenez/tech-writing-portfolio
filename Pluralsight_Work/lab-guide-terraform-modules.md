@@ -60,11 +60,13 @@ The lab builds in stages, from a public module to event notifications to a custo
 
 ### Checkpoint: Verifying the S3 notification end to end
 
-**Why this excerpt:** the notification step is where the whole lab comes together: the bucket, the Lambda, and the permission have to work as one. If any of them is wrong, nothing happens, and the learner has no error to read.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>the notification step is where the whole lab comes together: the bucket, the Lambda, and the permission have to work as one. If any of them is wrong, nothing happens, and the learner has no error to read.</td></tr>
+<tr><th scope="row">What it shows</th><td>the guide's end-to-end check, uploading a file to S3 with the AWS CLI, then confirming the invocation in the Monitor tab and the message in CloudWatch logs.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that every learner's notification fires on the first try. It shows the check a learner runs, not the result.</td></tr>
+</table>
 
-**What it shows:** the guide's end-to-end check, uploading a file to S3 with the AWS CLI, then confirming the invocation in the Monitor tab and the message in CloudWatch logs.
-
-**What it does not prove:** that every learner's notification fires on the first try. It shows the check a learner runs, not the result.
+<div class="excerpt-content" markdown="1">
 
 <div class="callout" markdown="1">
 
@@ -83,6 +85,8 @@ The lab builds in stages, from a public module to event notifications to a custo
 
 </div>
 
+</div>
+
 [See the full S3 notification section in the lab guide&nbsp;&rarr;](#provision-an-s3-notification)
 
 </div>
@@ -93,11 +97,13 @@ The lab builds in stages, from a public module to event notifications to a custo
 
 ### Moved blocks: Keeping resources when they move into a module
 
-**Why this excerpt:** moving resources into a module is the step most likely to go wrong, because Terraform would normally destroy and recreate them. The guide has to explain why the move is safe, not just what to type.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>moving resources into a module is the step most likely to go wrong, because Terraform would normally destroy and recreate them. The guide has to explain why the move is safe, not just what to type.</td></tr>
+<tr><th scope="row">What it shows</th><td>the two <code>moved</code> blocks and the module configuration that replace the resources in <code>main.tf</code>, plus the note that Terraform updates state without destroying and recreating the resources.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that the move worked for every learner. It shows the configuration and the reasoning, not whether a learner's state moved cleanly.</td></tr>
+</table>
 
-**What it shows:** the two `moved` blocks and the module configuration that replace the resources in `main.tf`, plus the note that Terraform updates state without destroying and recreating the resources.
-
-**What it does not prove:** that the move worked for every learner. It shows the configuration and the reasoning, not whether a learner's state moved cleanly.
+<div class="excerpt-content" markdown="1">
 
 ```hcl
 moved {
@@ -124,6 +130,8 @@ module "s3_notification" {
 ```
 
 > **Note:** The `moved` blocks map the existing resource addresses to their new addresses inside the module. This allows Terraform to update the state without destroying and recreating the resources.
+
+</div>
 
 [See the full custom module section in the lab guide&nbsp;&rarr;](#create-an-s3-notification-module)
 

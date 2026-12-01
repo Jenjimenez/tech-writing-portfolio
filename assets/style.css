@@ -350,7 +350,7 @@ a:hover { text-decoration-thickness: 2px; }
 .sample-live { margin-top: 0.6rem !important; font-size: 0.925rem; }
 
 /* About */
-.about { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem; align-items: center; margin-top: 1.5rem; max-width: 52rem; }
+.about { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem; align-items: start; margin-top: 1.5rem; max-width: 52rem; }
 .about-photo { position: relative; width: 11rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--ink); }
 .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; position: relative; z-index: 1; }
 .about-initials { position: absolute; inset: 0; display: grid; place-items: center; color: var(--paper); font-family: var(--heading); font-weight: 600; font-size: 3rem; }
@@ -718,6 +718,19 @@ a.tag:hover .tag-where { color: var(--link); }
 .doc .excerpt-box pre { white-space: pre-wrap; word-break: break-word; }
 .doc .excerpt-box h3 { margin-top: 0; }
 .doc .excerpt-box pre { margin-bottom: 0.75rem; }
+/* The evidence framing (why, shows, does not prove) is a borderless table,
+   so the labels line up and the text sits in one column. The border: none
+   override matters: the base .doc th rule adds a 2px bottom border. */
+.doc .evidence-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.doc .evidence-table th, .doc .evidence-table td { border: none; padding: 0.45rem 0; }
+.doc .evidence-table th { width: 32%; font-weight: 600; padding-right: 1rem; vertical-align: top; }
+.doc .evidence-table td { vertical-align: top; }
+/* The excerpt itself sits in a quoted block, so it reads as a quotation
+   from the document rather than more case study text. */
+.doc .excerpt-content { position: relative; margin: 1rem 0 0.5rem; padding: 0.9rem 1.1rem 0.9rem 2.6rem; background: var(--callout); border-radius: 0 4px 4px 0; }
+.doc .excerpt-content::before { content: "\201C"; position: absolute; left: 0.7rem; top: 0.35rem; font-size: 2rem; line-height: 1; color: var(--insert); font-weight: 600; }
+.doc .excerpt-content > :first-child { margin-top: 0; }
+.doc .excerpt-content > :last-child { margin-bottom: 0; }
 /* Playbook: What's in the playbook is a styled contents box, not plain bullets */
 /* Playbook: What's in the playbook is a table, matching At a glance, so the
    two line up and the sections are easy to scan and jump to. */
@@ -743,9 +756,9 @@ a.tag:hover .tag-where { color: var(--link); }
 .doc-updated { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.875rem; }
 @media print { .doc-updated { display: block; } .doc .case-summary { break-inside: avoid; } }
 
-/* About photo: circle */
+/* About photo: taller, rounded portrait instead of a circle */
 .about { grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; max-width: 60rem; }
-.about-photo { width: 15rem; aspect-ratio: 1; border-radius: 50%; }
+.about-photo { width: 15rem; aspect-ratio: 4 / 5; border-radius: 10px; }
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; gap: 1.5rem; }
   .about-photo { width: min(18rem, 100%); }

@@ -64,11 +64,13 @@ What I did not do was describe every element the editor offers. The article cove
 
 ### What a flow is
 
-**Why this excerpt:** the article's first job is to define the thing before telling a creator to build it, so a first-time creator knows what a flow is and what it is made of.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>the article's first job is to define the thing before telling a creator to build it, so a first-time creator knows what a flow is and what it is made of.</td></tr>
+<tr><th scope="row">What it shows</th><td>the definition of a flow and the three elements it uses: Tooltip, Spotlight, and Checklist.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that three elements cover every flow. They are the ones a first flow needs.</td></tr>
+</table>
 
-**What it shows:** the definition of a flow and the three elements it uses: Tooltip, Spotlight, and Checklist.
-
-**What it does not prove:** that three elements cover every flow. They are the ones a first flow needs.
+<div class="excerpt-content" markdown="1">
 
 A *flow* is a series of steps that appear on top of your application and guide a user through a task, one action at a time. Because the guidance appears where the user is working, they don't need to leave the page to read separate documentation.
 
@@ -77,6 +79,8 @@ Each step uses one of these elements:
 - **Tooltip:** A small message that points to a specific button, field, or link.
 - **Spotlight:** A highlight that dims the rest of the page to draw attention to one area.
 - **Checklist:** A list of tasks that users can complete in any order.
+
+</div>
 
 [See the full section in the article&nbsp;&rarr;](#what-a-flow-is)
 
@@ -88,11 +92,13 @@ Each step uses one of these elements:
 
 ### Create an onboarding flow
 
-**Why this excerpt:** this is the procedure the whole article exists to give: seven steps, in order, from opening the editor to saving.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>this is the procedure the whole article exists to give: seven steps, in order, from opening the editor to saving.</td></tr>
+<tr><th scope="row">What it shows</th><td>the seven steps to build a flow, each starting with a verb and describing one action.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that a flow built this way will work for every task. The troubleshooting section covers what to check when it does not.</td></tr>
+</table>
 
-**What it shows:** the seven steps to build a flow, each starting with a verb and describing one action.
-
-**What it does not prove:** that a flow built this way will work for every task. The troubleshooting section covers what to check when it does not.
+<div class="excerpt-content" markdown="1">
 
 <div class="callout" markdown="1">
 
@@ -105,6 +111,8 @@ Each step uses one of these elements:
 5. Enter the step's instruction. Start with a verb and describe one action, such as "Click **New project** to create your first project."
 6. Repeat steps 3 through 5 for each action in the task.
 7. Click **Save**.
+
+</div>
 
 </div>
 

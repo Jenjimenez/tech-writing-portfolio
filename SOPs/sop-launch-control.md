@@ -64,11 +64,13 @@ What I did not do was write one procedure per priority level. One document holds
 
 ### Screen and prioritize replies
 
-**Why this excerpt:** the table is the decision point of the whole procedure: it turns a reply into a priority, and the priority into a next action.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>the table is the decision point of the whole procedure: it turns a reply into a priority, and the priority into a next action.</td></tr>
+<tr><th scope="row">What it shows</th><td>the three priority levels, what each lead looks like, and what to do for each.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that every reply fits neatly into one level. The best practices say to ask the acquisitions manager when unsure.</td></tr>
+</table>
 
-**What it shows:** the three priority levels, what each lead looks like, and what to do for each.
-
-**What it does not prove:** that every reply fits neatly into one level. The best practices say to ask the acquisitions manager when unsure.
+<div class="excerpt-content" markdown="1">
 
 As replies come in, sort each lead into one of three priority levels. The level decides what you do next.
 
@@ -77,6 +79,8 @@ As replies come in, sort each lead into one of three priority levels. The level 
 | High | Asks for an offer and gives an email address, or confirms interest in selling and answers your first questions. | Process right away. Follow [High-priority leads](#high-priority-leads). |
 | Medium | Asks "What's your offer?" but doesn't answer follow-up questions within a day, or replies to a nurture campaign after being added to the CRM before. | Follow up. See [Medium-priority leads](#medium-priority-leads). |
 | Low | Needs details verified, such as the owner's name or a possible wrong number, or asks for a call without sharing information or agreeing to sell. | Don't add to the CRM yet. See [Low-priority leads](#low-priority-leads). |
+
+</div>
 
 [See the full screening section in the SOP&nbsp;&rarr;](#screen-and-prioritize-replies)
 
@@ -88,11 +92,13 @@ As replies come in, sort each lead into one of three priority levels. The level 
 
 ### High-priority leads
 
-**Why this excerpt:** this is the path a qualified lead takes into the CRM, and the shortest one in the procedure, so it shows the handoff working as intended.
+<table class="evidence-table">
+<tr><th scope="row">Why this excerpt</th><td>this is the path a qualified lead takes into the CRM, and the shortest one in the procedure, so it shows the handoff working as intended.</td></tr>
+<tr><th scope="row">What it shows</th><td>mark the lead Warm, add the Push to CRM tag, push it to Follow Up Boss, and tell the acquisitions manager.</td></tr>
+<tr><th scope="row">What it does not prove</th><td>that the lead will sell. It shows the handoff, not the outcome.</td></tr>
+</table>
 
-**What it shows:** mark the lead Warm, add the Push to CRM tag, push it to Follow Up Boss, and tell the acquisitions manager.
-
-**What it does not prove:** that the lead will sell. It shows the handoff, not the outcome.
+<div class="excerpt-content" markdown="1">
 
 <div class="callout" markdown="1">
 
@@ -102,6 +108,8 @@ As replies come in, sort each lead into one of three priority levels. The level 
 2. Add the **Push to CRM** tag.
 3. Push the lead to Follow Up Boss.
 4. Tell the acquisitions manager, who contacts the lead next.
+
+</div>
 
 </div>
 
